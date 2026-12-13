@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600&family=Geist+Mono&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{background:#0e0e10;color:#ededee;font:15px/1.5 Geist,system-ui,sans-serif;color-scheme:dark}
+a{color:inherit}
+input,textarea,button{font:inherit;color:inherit;background:#17171b;border:1px solid #ffffff26;border-radius:10px;padding:9px 12px}
+input,textarea{width:100%}
+button{cursor:pointer;font:13px 'Geist Mono',monospace}
+button:disabled{opacity:.5;cursor:wait}
+button.busy::after{content:'';display:inline-block;width:10px;height:10px;margin-left:8px;border:2px solid;border-right-color:transparent;border-radius:50%;animation:spin .6s linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+.box{background:#141417;border:1px solid #ffffff1c;border-radius:22px;padding:22px;display:grid;gap:12px;align-content:start}
+#login{max-width:360px;margin:18vh auto}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:flex-end;padding:16px 24px;border-bottom:1px solid #ffffff1c}
+header span{margin-right:auto;font-family:'Geist Mono',monospace}
+main{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:24px;max-width:1100px;margin:auto}
+.item{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-bottom:1px solid #ffffff14;padding-bottom:10px}
+.item img{width:64px;height:44px;object-fit:cover;border-radius:8px}
+.item div{flex:1;min-width:120px}
+small,.mono{color:#8b8b93;font:12px 'Geist Mono',monospace}
+.shot{aspect-ratio:4/3;border:1px solid #ffffff26;border-radius:22px;background:#17171b;display:grid;place-items:center;overflow:hidden}
+.shot img{width:100%;height:100%;object-fit:cover}
+dialog{margin:auto;color:inherit;background:#141417;border:1px solid #ffffff26;border-radius:16px;padding:22px}
+#toast{position:fixed;bottom:20px;right:20px;background:#ededee;color:#0e0e10;border-radius:10px;padding:10px 16px}
+@media(max-width:760px){main{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<form id="login" class="box">
+  <h1>Admin</h1>
+  <input id="email" type="email" placeholder="Email" aria-label="Email" autocomplete="username" required>
+  <input id="password" type="password" placeholder="Password" aria-label="Password" autocomplete="current-password" required>
+  <button id="signin">Sign In</button>
+  <p id="error" role="alert"></p>
+</form>
+<div id="app" hidden>
+  <header><span id="who"></span><button id="tab-projects">Projects</button><button id="tab-journey">Journey</button><a href="/">View Live Site</a><button id="out">Sign Out</button></header>
+  <main>
+    <section class="box"><h2 id="heading"></h2><button id="seed" hidden>Import my current items</button><div id="list" class="box"></div></section>
+    <form id="editor" class="box">
+      <h2 id="mode"></h2>
+      <input name="title" placeholder="Title" aria-label="Title" required maxlength="80">
+      <input name="tag" class="p" placeholder="Tag, e.g. Web App · Hackathon" aria-label="Tag">
+      <textarea name="description" placeholder="Short description" aria-label="Description" maxlength="200"></textarea>
+      <input name="imageUrl" class="p" type="url" placeholder="Image URL (https://)" aria-label="Image URL">
+      <input name="liveUrl" class="p" type="url" placeholder="Live URL (optional)" aria-label="Live URL">
+      <input name="githubUrl" class="p" type="url" placeholder="GitHub URL (optional)" aria-label="GitHub URL">
+      <input name="order" type="number" placeholder="Display order" aria-label="Display order">
+      <div class="p"><div class="shot" id="shot"></div><h3 id="pt"></h3><span class="mono" id="pg"></span><p id="pd"></p></div>
+      <button id="save">Save</button><button type="button" id="cancel">Clear / add new</button>
+    </form>
+  </main>
+</div>
+<dialog id="confirm"><p id="ask"></p><form method="dialog"><button value="no">Cancel</button> <button value="yes">Delete</button></form></dialog>
+<div id="toast" role="status" hidden></div>
+<script type="module">
+import { firebaseConfig } from '/firebase-config.js';
+const V = 'https://www.gstatic.com/firebasejs/13.4.0/firebase-';
+const q = id => document.getElementById(id);
+let timer;
+const toast = m => { q('toast').textContent = m; q('toast').hidden = false; clearTimeout(timer); timer = setTimeout(() => q('toast').hidden = true, 4000); };
+q('login').onsubmit = e => e.preventDefault();
+if (firebaseConfig.apiKey.startsWith('PASTE')) { q('error').textContent = 'Paste your keys into firebase-config.js first.'; throw new Error('no config'); }
+
+const [{ initializeApp }, A, F] = await Promise.all(['app', 'auth', 'firestore'].map(n => import(V + n + '.js')));
+const app = initializeApp(firebaseConfig), auth = A.getAuth(app), db = F.getFirestore(app);
+const form = q('editor');
+const data = { projects: [], journey: [] };
+let tab = 'projects', editing = null, stops = [];
+
+async function busy(button, task, ok) {
+  button.disabled = true; button.classList.add('busy');
+  try { await task(); if (ok) toast(ok); }
+  catch (e) { toast(e.message); }
+  finally { button.disabled = false; button.classList.remove('busy'); }
+}
+const el = (tag, text) => { const n = document.createElement(tag); n.textContent = text ?? ''; return n; };
+const btn = (text, fn, off) => { const b = el('button', text); b.type = 'button'; b.disabled = off; b.onclick = () => fn(b); return b; };
+
+function preview() {
+  const v = Object.fromEntries(new FormData(form));
+  q('pt').textContent = v.title || 'Title'; q('pg').textContent = v.tag; q('pd').textContent = v.description;
+  const url = v.imageUrl || '';
+  if (q('shot').dataset.url === url && q('shot').hasChildNodes()) return;
+  q('shot').dataset.url = url;
+  if (!url.startsWith('https://')) return q('shot').replaceChildren(el('span', 'No image yet'));
+  const img = el('img'); img.alt = 'Card preview';
+  img.onerror = () => q('shot').replaceChildren(el('span', 'Image could not load. Use a direct https link.'));
+  img.src = url; q('shot').replaceChildren(img);
+}
+form.oninput = preview;
+
+function edit(item) {
+  editing = item?.id || null;
+  form.reset();
+  for (const f of form.querySelectorAll('[name]')) f.value = item?.[f.name] ?? (f.name === 'order' ? data[tab].length + 1 : '');
+  q('mode').textContent = item ? 'Edit ' + item.title : 'Add New ' + (tab === 'projects' ? 'Project' : 'Journey Item');
+  preview();
+}
+q('cancel').onclick = () => edit();
+
+function render() {
+  q('heading').textContent = tab === 'projects' ? 'Projects' : 'Journey';
+  document.querySelectorAll('.p').forEach(n => n.hidden = tab !== 'projects');
+  q('seed').hidden = data[tab].length > 0;
+  q('list').replaceChildren(...data[tab].map((item, i) => {
+    const row = el('div'); row.className = 'item';
+    if (item.imageUrl) { const img = el('img'); img.src = item.imageUrl; img.alt = ''; img.onerror = () => img.remove(); row.append(img); }
+    const info = el('div');
+    info.append(el('b', item.title), el('br'), el('small', `${item.tag || ''} #${item.order}`));
+    row.append(info,
+      btn('↑', b => move(b, i, -1), i === 0), btn('↓', b => move(b, i, 1), i === data[tab].length - 1),
+      btn('Edit', () => edit(item)), btn('Delete', b => remove(b, item)));
+    return row;
+  }));
+}
+
+// Renumbers the whole list so equal order values can't get stuck
+const move = (b, i, step) => busy(b, () => {
+  const list = [...data[tab]];
+  [list[i], list[i + step]] = [list[i + step], list[i]];
+  const batch = F.writeBatch(db);
+  list.forEach((item, n) => batch.update(F.doc(db, tab, item.id), { order: n + 1 }));
+  return batch.commit();
+}, 'Order saved');
+
+function remove(b, item) {
+  q('ask').textContent = `Delete “${item.title}”?`;
+  q('confirm').returnValue = '';
+  q('confirm').showModal();
+  q('confirm').onclose = () => {
+    if (q('confirm').returnValue !== 'yes') return;
+    busy(b, async () => { await F.deleteDoc(F.doc(db, tab, item.id)); if (editing === item.id) edit(); }, tab === 'projects' ? 'Project deleted' : 'Item deleted');
+  };
+}
+
+form.onsubmit = e => {
+  e.preventDefault();
+  const v = Object.fromEntries(new FormData(form));
+  if (tab === 'journey') for (const k of ['tag', 'imageUrl', 'liveUrl', 'githubUrl']) delete v[k];
+  if (['imageUrl', 'liveUrl', 'githubUrl'].some(k => v[k] && !v[k].startsWith('https://'))) return toast('Links must start with https://');
+  v.order = Number(v.order) || data[tab].length + 1;
+  busy(q('save'), async () => {
+    if (editing) await F.updateDoc(F.doc(db, tab, editing), v);
+    else await F.addDoc(F.collection(db, tab), { ...v, createdAt: F.serverTimestamp() });
+    edit();
+  }, tab === 'projects' ? 'Project saved' : 'Journey item saved');
+};
+
+const starter = {
+  projects: [
+    ['Synora AI', 'Web App · Hackathon', 'Adaptive study planner with topic quizzes.'],
+    ['FruitNinjaAI', 'OpenCV · HTML5 Canvas', 'Hand-tracking game with a Firebase leaderboard.'],
+    ['Dairy Management', 'React Native · Expo', 'Mobile app for daily logging and records.'],
+    ['30 Days of Python', 'Python · uv · Ruff', 'Public daily coding challenge.'],
+    ['ESP32 Robotics', 'Hardware · C++', 'Bluetooth motor control and embedded electronics.']
+  ].map(([title, tag, description]) => ({ title, tag, description, imageUrl: '', liveUrl: '', githubUrl: '' })),
+  journey: [
+    ['Sainik School Rewari', 'Class XII, PCM with Computer Science.'],
+    ['NCC ‘A’ & ‘B’ Certificates', 'Discipline, peer leadership and team coordination.'],
+    ['BML Munjal University', 'B.Tech CSE, currently pursuing.'],
+    ['Skill India Drone Course', 'UAV assembly, calibration and flight safety.'],
+    ['Synora and builds', 'Web, vision, mobile and Python projects.']
+  ].map(([title, description]) => ({ title, description }))
+};
+q('seed').onclick = () => busy(q('seed'), () => {
+  const batch = F.writeBatch(db);
+  starter[tab].forEach((v, i) => batch.set(F.doc(F.collection(db, tab)), { ...v, order: i + 1, createdAt: F.serverTimestamp() }));
+  return batch.commit();
+}, 'Imported');
+
+for (const name of ['projects', 'journey']) q('tab-' + name).onclick = () => { tab = name; render(); edit(); };
+
+q('login').onsubmit = e => {
+  e.preventDefault();
+  q('error').textContent = '';
+  busy(q('signin'), () => A.signInWithEmailAndPassword(auth, q('email').value, q('password').value).catch(err => {
+    q('error').textContent =
+      err.code === 'auth/invalid-credential' ? 'Wrong email or password.' :
+      err.code === 'auth/too-many-requests' ? 'Too many attempts. Wait a while, then try again.' : err.message;
+  }));
+};
+q('out').onclick = () => A.signOut(auth);
+
+A.onAuthStateChanged(auth, user => {
+  q('login').hidden = !!user; q('app').hidden = !user;
+  stops.forEach(stop => stop()); stops = [];
+  if (!user) return;
+  q('who').textContent = user.email; q('password').value = '';
+  stops = ['projects', 'journey'].map(name => F.onSnapshot(F.query(F.collection(db, name), F.orderBy('order')), snap => {
+    data[name] = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    if (name === tab) { render(); if (!editing && !form.elements.title.value) edit(); }
+  }, e => toast(e.message)));
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Yash Singh | Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600&family=Geist+Mono&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;color-scheme:dark;--bg:#0e0e10;--text:#ededee;--mute:#8b8b93;--line:rgba(255,255,255,.15);padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font:400 15px/1.6 Geist,system-ui,sans-serif}
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:9;opacity:.08;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit;text-decoration:none}
+.mono,summary,.menu,.tag,footer{font-family:'Geist Mono',monospace;font-size:13px}
+.mono,.tag,footer{color:var(--mute)}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+
+.menu{position:fixed;top:calc(20px + env(safe-area-inset-top,0px));left:20px;z-index:5}
+.menu summary,.menu div{background:rgba(20,20,23,.85);border:1px solid var(--line);list-style:none;cursor:pointer}
+.menu summary{display:inline-block;border-radius:99px;padding:7px 18px}
+.menu div{display:grid;margin-top:8px;border-radius:14px;padding:8px;min-width:170px}
+.menu[open] div{animation:drop .25s ease-out}
+.menu a{padding:6px 10px;border-radius:8px}
+.menu a:hover{background:#ffffff14}
+@keyframes drop{from{opacity:0;transform:translateY(-6px)}}
+
+main{position:fixed;inset:0;overflow:clip}
+.hero{position:absolute;z-index:1;left:clamp(20px,5vw,72px);top:50%;translate:0 -50%;width:min(360px,34vw)}
+.sig{position:absolute;top:-65px;left:40px;width:250px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;opacity:.13}
+.who{display:flex;gap:14px;align-items:center;position:relative}
+.avatar{width:62px;height:62px;border-radius:50%;background:#222227;border:1px solid var(--line);display:grid;place-items:center;overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover}
+h1{font-size:26px;letter-spacing:-.02em;line-height:1.2}
+.bio{margin:22px 0}
+.bio b{font:400 13px 'Geist Mono',monospace;background:#ffffff14;border-radius:6px;padding:2px 6px}
+.journey{margin:8px 0 18px}
+.journey details{padding-left:14px}
+summary{cursor:pointer;padding:4px 0}
+.journey summary{list-style:none}
+.journey summary::before{content:'→ '}
+.journey summary::after{content:' +';color:var(--mute)}
+.journey [open] summary::after{content:' −'}
+.journey p{color:var(--mute);font-size:13px;padding:0 0 6px 20px}
+
+.row{position:absolute;z-index:2;top:0;bottom:0;left:0;width:max-content;display:flex;align-items:center;gap:36px;padding:0 8vw 0 max(440px,42vw);will-change:transform;pointer-events:none}
+.card{width:min(580px,44vw,82vh);flex:none;pointer-events:auto}
+.card h3{font-size:16px;font-weight:600}
+.shot{aspect-ratio:4/3;border-radius:22px;border:1px solid var(--line);background:#17171b;padding:8%;overflow:hidden;margin:10px 0 14px;display:flex;flex-direction:column;justify-content:center;gap:12px;transition:transform .35s}
+.card:hover .shot{transform:translate3d(0,-6px,0)}
+.shot.light{background:#e9e9e4;color:#19191c}
+.shot i{display:block;font-style:normal;border-radius:10px;padding:10px 14px;background:#ffffff12;font:13px 'Geist Mono',monospace}
+.light i{background:#0000000f}
+.meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.card p{color:var(--mute);font-size:13px}
+
+.scrub{position:fixed;z-index:4;left:50%;translate:-50% 0;bottom:calc(20px + env(safe-area-inset-bottom,0px));width:min(380px,78vw);height:46px}
+.scrub::before{content:'';position:absolute;left:0;right:0;top:16px;height:14px;border-radius:99px;background:linear-gradient(#111114,#2a2a30);box-shadow:inset 0 2px 4px #000,0 1px 0 #ffffff1c}
+.scrub input{position:absolute;inset:0;width:100%;height:46px;appearance:none;background:none;cursor:grab;z-index:2}
+.scrub input::-webkit-slider-thumb{appearance:none;width:46px;height:46px;opacity:0}
+.scrub input::-moz-range-thumb{width:46px;height:46px;opacity:0}
+.knob{position:absolute;left:0;top:0;width:46px;height:46px;border-radius:50%;box-shadow:0 6px 14px #000;pointer-events:none}
+.scrub input:focus-visible+.knob{outline:2px solid #fff;outline-offset:3px}
+.knob span{display:block;width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 50% 14%,#d4ff00 0 3px,transparent 4px),radial-gradient(circle,#3a3a42 0 55%,#000 58%,transparent 60%),repeating-conic-gradient(#8a8a94 0 6deg,#26262c 6deg 12deg)}
+.knob::after{content:'';position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 2px 2px #fff6,inset 0 -4px 6px #000b}
+
+.info{aspect-ratio:auto;min-height:calc(min(580px,44vw,82vh)*.75);padding:30px;justify-content:center;gap:16px}
+.info h4{font-size:clamp(18px,2vw,26px);line-height:1.3;letter-spacing:-.02em}
+.info small{display:block;font:12px 'Geist Mono',monospace;color:var(--mute);margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font:12px 'Geist Mono',monospace;border:1px solid var(--line);border-radius:99px;padding:4px 11px}
+.line{border-left:1px solid var(--line);padding-left:16px}
+.line b{display:block;font-weight:600}
+.line span{color:var(--mute);font-size:13px}
+.shot{position:relative}
+.shot::after{content:'';position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),#ff8a3d2e,transparent 70%)}
+.shot:hover::after{opacity:1}
+#cur,#dot{position:fixed;left:0;top:0;z-index:20;pointer-events:none;opacity:0}
+#dot{width:6px;height:6px;margin:-3px;border-radius:50%;background:#ff8a3d}
+#cur{border:1.5px solid #fff;mix-blend-mode:difference;display:grid;place-items:center;font:11px 'Geist Mono',monospace}
+#cur.blob{animation:morph 3s ease-in-out infinite alternate}
+@keyframes morph{0%{border-radius:58% 42% 55% 45%/45% 55% 45% 55%}50%{border-radius:42% 58% 38% 62%/60% 44% 56% 40%}100%{border-radius:55% 45% 62% 38%/40% 62% 38% 60%}}
+.cur,.cur *{cursor:none!important}
+.me{align-items:center;text-align:center}
+.me h2{font-size:clamp(26px,3vw,40px)}
+.avatar.big{width:110px;height:110px;font-size:26px;flex:none}
+.pill,button{border:1px solid var(--line);border-radius:99px;padding:8px 18px;font:13px 'Geist Mono',monospace;background:#1b1b20;color:var(--text);cursor:pointer}
+.go{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:flex-end;padding:14px;z-index:1}
+.go span{background:#0e0e10;color:#fff;border-radius:99px;padding:6px 14px;font:12px 'Geist Mono',monospace}
+.shot>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.page{display:none;position:relative;z-index:2;max-width:880px;margin:0 auto;padding:90px 20px 80px}
+[data-view=profile] #profile,[data-view=admin] #admin{display:block;animation:drop .5s ease-out}
+[data-view] main,[data-view] .scrub{display:none}
+.page section{margin-top:52px}
+.page h2{font-size:22px;margin-bottom:16px}
+.box{background:#17171bdd;border:1px solid var(--line);border-radius:22px;padding:24px;display:grid;gap:14px}
+#login[hidden]{display:none}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.tiles img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px}
+.tiles a,.box>a{text-decoration:underline}
+input:not([type=range]),select,textarea{width:100%;font:inherit;background:#0e0e10;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px}
+.loading .card:not(:first-child) .shot{animation:pulse 1s ease-in-out infinite alternate}
+.loading .card:not(:first-child) :is(.shot>*,h3,p,.tag),.loading .journey{visibility:hidden}
+@keyframes pulse{to{opacity:.4}}
+@media(max-width:760px){
+  main{position:relative;overflow:visible;padding:110px 0 110px}
+  .hero,.row{position:relative;left:0;top:0;translate:none;width:auto}
+  .hero{padding:0 20px;filter:none!important;opacity:1!important}
+  .row{padding:50px 20px 0;gap:18px;align-items:flex-start;overflow-x:auto;pointer-events:auto;transform:none!important;scrollbar-width:none}
+  .card{width:82vw}
+}
+</style>
+</head>
+<body>
+<canvas id="pond" aria-hidden="true"></canvas>
+
+<details class="menu"><summary>contact ⌄</summary><div>
+  <a href="mailto:yash974972@gmail.com">Email</a>
+  <a href="https://linkedin.com/in/yash-singh-955b8a410" target="_blank" rel="noopener">LinkedIn</a>
+  <a href="https://github.com/yash9749721" target="_blank" rel="noopener">GitHub</a>
+  <a href="#profile">Full profile</a>
+  <a href="tel:+918168231132">+91 8168231132</a>
+</div></details>
+
+<main>
+  <section class="hero">
+    <svg class="sig" viewBox="0 0 220 110" aria-hidden="true"><path d="M15 20C20 45 35 55 55 22C50 55 38 95 18 100C5 102 10 82 40 70C60 62 80 48 88 52C75 45 62 70 72 74C82 76 88 55 90 50C86 68 88 78 100 70S118 48 120 46C122 58 138 68 122 76C114 80 108 72 118 70C135 72 158 40 162 18C166 2 153 8 151 30L146 78C154 55 170 45 172 58C174 66 166 78 178 76S196 66 210 56"/></svg>
+    <!-- Photo: put <img src="photo.jpg" alt="Yash Singh"> inside .avatar, replacing YS -->
+    <div class="who"><div class="avatar">YS</div><div><h1>Yash Singh</h1><p class="mono">B.Tech CSE Student &amp; Builder</p></div></div>
+    <p class="bio">Computer Science undergraduate at BML Munjal University who likes to <b>&lt;code/&gt;</b> build for the web, explore <b>✦</b> data and assemble <b>⚡</b> drones, with leadership shaped by NCC.</p>
+    <p class="mono">~/journey</p>
+    <div class="journey">
+      <details name="j"><summary>sainik_school_rewari/</summary><p>Senior Secondary (Class XII), PCM with Computer Science.</p></details>
+      <details name="j"><summary>ncc_certificates/</summary><p>‘A’ and ‘B’ earned at Sainik School Rewari: discipline, peer leadership, coordination.</p></details>
+      <details name="j"><summary>bml_munjal_university/</summary><p>B.Tech CSE, and Technical Operations Committee for Robothon.</p></details>
+      <details name="j"><summary>skill_india_drones/</summary><p>UAV components, assembly, calibration and flight safety.</p></details>
+      <details name="j"><summary>synora_and_builds/</summary><p>Built and pitched Synora, alongside vision, mobile and Python projects.</p></details>
+    </div>
+    <footer>Open to internships: Web Development, Data Science, HR &amp; Operations</footer>
+  </section>
+
+  <!-- Screenshots: replace the contents of any .shot with an <img> -->
+  <div class="row">
+    <article class="card"><p class="mono">~/about</p>
+      <a class="shot me" href="#profile"><span class="avatar big">YS</span><h2>Yash Singh</h2><span class="mono">B.Tech CSE · BML Munjal University</span><span class="pill">Open full profile →</span></a>
+      <div class="meta"><h3>Profile</h3><span class="tag">About · Skills · Certificates</span></div></article>
+    <article class="card" tabindex="0"><p class="mono">~/live · featured builds</p>
+      <div class="shot"><i>Today’s plan</i><i style="border-left:3px solid #8fd6a8">09:00 · Data structures</i><i style="border-left:3px solid #e8b96a">11:30 · Maths, rescheduled</i><i>Quiz ready: 5 questions</i></div>
+      <div class="meta"><h3>Synora AI</h3><span class="tag">Web App · Hackathon</span></div><p>Adaptive study planner with topic quizzes, built around intuitive workflows, responsive interfaces and structured data handling.</p></article>
+    <article class="card" tabindex="0">
+      <div class="shot" style="background:radial-gradient(circle at 25% 35%,#e8663d 0 9%,transparent 9.5%),radial-gradient(circle at 72% 55%,#7fbf4d 0 12%,transparent 12.5%),radial-gradient(circle at 55% 22%,#e8c23d 0 6%,transparent 6.5%),#141418;justify-content:space-between"><i style="align-self:flex-end">Leaderboard</i><i style="align-self:flex-start">✋ Hand tracked</i></div>
+      <div class="meta"><h3>FruitNinjaAI</h3><span class="tag">OpenCV · HTML5 Canvas</span></div><p>Hand-tracking game in Python with OpenCV and MediaPipe, ported to the web with Firebase sign-in, leaderboard and admin dashboard.</p></article>
+    <article class="card" tabindex="0">
+      <div class="shot light"><i>Daily log</i><i>Morning collection ✓</i><i>Evening collection ✓</i><i>+ Add entry</i></div>
+      <div class="meta"><h3>Dairy Management</h3><span class="tag">React Native · Expo</span></div><p>Mobile app for daily logging and record tracking, distributed as an Android APK.</p></article>
+    <article class="card" tabindex="0">
+      <div class="shot"><i>$ uv run day_01.py</i><i>Hello, Python!</i><i>$ ruff check .</i><i style="color:#8fd6a8">All checks passed!</i></div>
+      <div class="meta"><h3>30 Days of Python</h3><span class="tag">Python · uv · Ruff</span></div><p>Public GitHub challenge writing daily Python scripts from scratch.</p></article>
+    <article class="card" tabindex="0">
+      <div class="shot light"><i>ESP32 · Bluetooth connected</i><i style="text-align:center">▲</i><i style="text-align:center">◀ &nbsp; ■ &nbsp; ▶</i><i style="text-align:center">▼</i></div>
+      <div class="meta"><h3>ESP32 Robotics</h3><span class="tag">Hardware · C++</span></div><p>Bluetooth motor control and embedded electronics.</p></article>
+    
+  </div>
+</main>
+
+<div class="page" id="profile">
+  <a class="pill" href="#home">← Back</a>
+  <section class="who"><span class="avatar big">YS</span><div><h1>Yash Singh</h1><p class="mono">B.Tech CSE Student &amp; Builder</p></div></section>
+  <section><p>Motivated and disciplined undergraduate pursuing B.Tech in Computer Science &amp; Engineering at BML Munjal University, with a residential schooling background from Sainik School Rewari. Seeking an internship in Data Science, Web Development, or HR &amp; Operations.</p><p id="cv"></p></section>
+  <section><h2>Journey</h2><div class="box"><div class="line"><b>Sainik School Rewari</b><span>Class XII, PCM with Computer Science</span></div><div class="line"><b>NCC ‘A’ &amp; ‘B’ Certificates</b><span>Discipline, peer leadership and team coordination</span></div><div class="line"><b>BML Munjal University</b><span>B.Tech CSE, currently pursuing</span></div><div class="line"><b>Robothon</b><span>Technical Operations Committee</span></div><div class="line"><b>Synora and builds</b><span>Web, vision, mobile and Python projects</span></div></div></section>
+  <section><h2>Skills</h2><div class="box"><div><small class="mono">Programming &amp; Web</small><div class="chips"><span>Python</span><span>C/C++</span><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Responsive Design</span><span>Git &amp; GitHub</span></div></div><div><small class="mono">Data Science</small><div class="chips"><span>Pandas</span><span>NumPy</span><span>Exploratory Data Analysis</span><span>SQL</span><span>Data Visualization</span><span>MS Excel</span></div></div><div><small class="mono">HR &amp; Operations</small><div class="chips"><span>Talent Coordination</span><span>Team Leadership</span><span>Documentation</span><span>Structured Communication</span></div></div><div><small class="mono">Hardware</small><div class="chips"><span>UAV / Drone Assembly</span><span>Calibration &amp; Safety</span></div></div><div><small class="mono">Interests</small><div class="chips"><span>Data Science</span><span>Web Development</span><span>HR &amp; Operations</span><span>Unmanned Aerial Systems</span></div></div></div></section>
+  <section><h2>Projects</h2><div class="tiles" id="plist"></div></section>
+  <section><h2>Certifications &amp; Leadership</h2><div class="tiles" id="clist"></div></section>
+  <section><h2>Contact</h2><div class="box"><a href="mailto:yash974972@gmail.com">yash974972@gmail.com</a><a href="tel:+918168231132">+91 8168231132</a><a href="https://linkedin.com/in/yash-singh-955b8a410" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/yash9749721" target="_blank" rel="noopener">GitHub</a></div></section>
+</div>
+<div class="scrub"><input type="range" min="0" max="1000" value="0" aria-label="Scroll through projects"><div class="knob"><span></span></div></div>
+
+<div id="cur" class="blob" aria-hidden="true"></div><div id="dot" aria-hidden="true"></div>
+<script>
+const $ = s => document.querySelector(s);
+const row = $('.row'), hero = $('.hero'), scrub = $('.scrub input'), knob = $('.knob'), menu = $('.menu');
+const wide = matchMedia('(min-width:761px)');
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let target = 0, pos = 0;
+const max = () => Math.max(0, row.scrollWidth - innerWidth);
+const go = x => { target = Math.min(max(), Math.max(0, x)); };
+
+addEventListener('wheel', e => {
+  if (!wide.matches || e.ctrlKey || document.documentElement.dataset.view) return;
+  e.preventDefault();
+  scrub.blur();
+  go(target + (Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY) * (e.deltaMode ? 30 : 1));
+}, { passive: false });
+const span = () => row.scrollWidth - row.clientWidth;
+scrub.addEventListener('input', () => {
+  if (wide.matches) go(scrub.value / 1000 * max());
+  else row.scrollLeft = scrub.value / 1000 * span();
+});
+row.addEventListener('touchstart', () => scrub.blur(), { passive: true });
+addEventListener('keydown', e => {
+  if (e.target === scrub) return;
+  if (e.key === 'ArrowRight') go(target + 300);
+  if (e.key === 'ArrowLeft') go(target - 300);
+  if (e.key === 'Escape') menu.open = false;
+});
+row.addEventListener('focusin', e => wide.matches && go(e.target.offsetLeft - innerWidth / 2 + e.target.offsetWidth / 2));
+addEventListener('click', e => { if (!menu.contains(e.target)) menu.open = false; });
+/* Koi pond */
+const canvas = $('#pond'), ctx = canvas.getContext('2d');
+let W, H;
+function size() {
+  const d = Math.min(devicePixelRatio, 2);
+  W = innerWidth; H = innerHeight;
+  canvas.width = W * d; canvas.height = H * d;
+  ctx.setTransform(d, 0, 0, d, 0, 0);
+  go(target);
+}
+addEventListener('resize', size);
+size();
+
+const widths = [9, 15, 18, 18, 16, 13, 10, 7, 4, 3];
+const fish = [
+  ['#e8e6e0', '#d9532c'], ['#e8792b', '#f3b15f'], ['#e8e6e0', '#222'], ['#e8e6e0', '#e8792b']
+].map(([base, spot], i) => {
+  const x = W * (.2 + i * .22), y = H * (.25 + (i % 2) * .5);
+  return { base, spot, x, y, a: i * 1.7, seed: i * 9, speed: 24 + i * 4, spine: widths.map((_, k) => ({ x: x - Math.cos(i * 1.7) * k * 12, y: y - Math.sin(i * 1.7) * k * 12 })) };
+});
+
+const oval = (x, y, rx, ry, a) => { ctx.beginPath(); ctx.ellipse(x, y, rx, ry, a, 0, 7); ctx.fill(); };
+
+function drawFish(f, t, dt) {
+  f.a += Math.sin(t * .23 + f.seed) * .25 * dt;
+  if (f.x < 80 || f.x > W - 80 || f.y < 80 || f.y > H - 80) {
+    const home = Math.atan2(H / 2 - f.y, W / 2 - f.x);
+    f.a += Math.sin(home - f.a) * .7 * dt;
+  }
+  const scared = Math.hypot(f.x - mx, f.y - my) < 160;
+  if (scared) f.a += Math.sin(Math.atan2(f.y - my, f.x - mx) - f.a) * 3 * dt;
+  const v = f.speed * (scared ? 2.4 : 1);
+  f.x += Math.cos(f.a) * v * dt; f.y += Math.sin(f.a) * v * dt;
+  const s = f.spine;
+  s[0] = { x: f.x, y: f.y };
+  for (let k = 1; k < s.length; k++) {
+    const a = Math.atan2(s[k].y - s[k - 1].y, s[k].x - s[k - 1].x);
+    s[k] = { x: s[k - 1].x + Math.cos(a) * 12, y: s[k - 1].y + Math.sin(a) * 12 };
+  }
+  const p = s.map((q, k) => {
+    const prev = s[Math.max(0, k - 1)], next = s[Math.min(s.length - 1, k + 1)];
+    const a = Math.atan2(prev.y - next.y, prev.x - next.x);
+    const sway = Math.sin(t * 2.6 - k * .6 + f.seed) * k * .9;
+    return { x: q.x - Math.sin(a) * sway, y: q.y + Math.cos(a) * sway, a };
+  });
+  const side = (k, d) => [p[k].x - Math.sin(p[k].a) * widths[k] * d, p[k].y + Math.cos(p[k].a) * widths[k] * d];
+  const end = p[9];
+
+  ctx.fillStyle = f.base;
+  ctx.globalAlpha = .18;
+  for (const d of [-1, 1]) {
+    oval(...side(2, d * 1.3), 13, 6, p[2].a + d * .8);
+    oval(end.x - Math.cos(end.a + d * .45) * 16, end.y - Math.sin(end.a + d * .45) * 16, 20, 6, end.a + d * .45);
+  }
+  ctx.globalAlpha = .34;
+  ctx.save();
+  ctx.beginPath();
+  ctx.moveTo(p[0].x + Math.cos(p[0].a) * 13, p[0].y + Math.sin(p[0].a) * 13);
+  p.forEach((_, k) => ctx.lineTo(...side(k, 1)));
+  for (let k = 9; k >= 0; k--) ctx.lineTo(...side(k, -1));
+  ctx.closePath(); ctx.fill(); ctx.clip();
+  ctx.fillStyle = f.spot; ctx.globalAlpha = .6;
+  oval(p[1].x, p[1].y, 12, 9, p[1].a);
+  oval(...side(4, .6), 17, 11, p[4].a);
+  oval(...side(6, -.5), 12, 8, p[6].a);
+  ctx.restore();
+}
+
+/* Morphing cursor: blob that wraps links, grows over cards */
+const cur = $('#cur'), dot = $('#dot');
+const fine = matchMedia('(hover: hover) and (pointer: fine)').matches && !still;
+let mx = -999, my = -999, cx = 0, cy = 0, cw = 36, ch = 36, over = null, ripples = [];
+addEventListener('pointerdown', e => ripples.push({ x: e.clientX, y: e.clientY, t: performance.now() }));
+if (fine) {
+  addEventListener('pointermove', e => {
+    mx = e.clientX; my = e.clientY; over = e.target;
+    document.documentElement.classList.add('cur');
+    cur.style.opacity = dot.style.opacity = 1;
+    dot.style.transform = `translate3d(${mx}px,${my}px,0)`;
+  });
+  let lit;
+  addEventListener('pointermove', e => {
+    const s = e.target.closest?.('.shot');
+    if (lit && lit !== s) lit.style.transform = '';
+    lit = s;
+    if (!s) return;
+    const r = s.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    s.style.setProperty('--mx', x + 'px'); s.style.setProperty('--my', y + 'px');
+    s.style.transform = `perspective(900px) rotateX(${(.5 - y / r.height) * 6}deg) rotateY(${(x / r.width - .5) * 6}deg)`;
+  });
+}
+function moveCursor() {
+  if (!fine || mx < 0) return;
+  const wrap = over?.closest('a:not(.go,.me), summary, button');
+  const slide = over?.closest('.scrub'), card = over?.closest('.shot');
+  let tx = mx, ty = my, tw = 36, th = 36;
+  if (wrap) {
+    const r = wrap.getBoundingClientRect();
+    tx = r.left + r.width / 2; ty = r.top + r.height / 2; tw = r.width + 14; th = r.height + 8;
+  } else if (slide) tw = th = 66;
+  else if (card) tw = th = 84;
+  const dx = (tx - cx) * .18, dy = (ty - cy) * .18;
+  cx += dx; cy += dy; cw += (tw - cw) * .2; ch += (th - ch) * .2;
+  const free = !wrap && !slide && !card;
+  const stretch = free ? Math.min(Math.hypot(dx, dy) * .02, .4) : 0;
+  cur.classList.toggle('blob', !wrap);
+  cur.style.borderRadius = wrap ? '12px' : '';
+  cur.textContent = slide ? 'slide' : over?.closest('.go, .me') ? 'open' : '';
+  cur.style.width = cw + 'px'; cur.style.height = ch + 'px';
+  cur.style.transform = `translate3d(${cx - cw / 2}px,${cy - ch / 2}px,0) rotate(${free ? Math.atan2(dy, dx) : 0}rad) scale(${1 + stretch},${1 - stretch / 2})`;
+}
+
+/* Single animation loop */
+let last = performance.now(), first = true;
+function frame(now) {
+  const dt = Math.min(.05, (now - last) / 1000); last = now;
+  if (wide.matches) {
+    pos += (target - pos) * (still ? 1 : .1);
+    row.style.transform = `translate3d(${-pos}px,0,0)`;
+    const p = Math.min(1, pos / 400);
+    hero.style.filter = `blur(${p * 9}px)`;
+    hero.style.opacity = 1 - p * .7;
+  }
+  const end = wide.matches ? max() : span();
+  const at = end > 0 ? Math.min(1, (wide.matches ? pos : row.scrollLeft) / end) : 0;
+  if (document.activeElement !== scrub) scrub.value = at * 1000;
+  knob.style.transform = `translate3d(${at * (scrub.clientWidth - 46)}px,0,0)`;
+  knob.firstElementChild.style.transform = `rotate(${at * 720}deg)`;
+  if (!still || first) {
+    ctx.clearRect(0, 0, W, H);
+    fish.forEach(f => drawFish(f, now / 1000, dt));
+    ripples = ripples.filter(r => now - r.t < 900);
+    ripples.forEach(r => {
+      const k = (now - r.t) / 900;
+      ctx.globalAlpha = (1 - k) * .35; ctx.strokeStyle = '#fff';
+      ctx.beginPath(); ctx.arc(r.x, r.y, 8 + k * 90, 0, 7); ctx.stroke();
+    });
+    ctx.globalAlpha = 1;
+    first = false;
+  }
+  moveCursor();
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+addEventListener('resize', () => { first = true; });
+</script>
+<script>
+function route() {
+  if (location.hash === '#profile') document.documentElement.dataset.view = 'profile';
+  else delete document.documentElement.dataset.view;
+  menu.open = false; scrollTo(0, 0);
+}
+addEventListener('hashchange', route); route();
+</script>
+<script type="module">
+import { firebaseConfig } from '/firebase-config.js';
+const V = 'https://www.gstatic.com/firebasejs/13.4.0/firebase-';
+const q = s => document.querySelector(s);
+const safe = u => /^https:\/\//.test(u || '') ? u : '';
+const el = (tag, text, cls) => { const n = document.createElement(tag); n.textContent = text || ''; if (cls) n.className = cls; return n; };
+const link = (url, text, cls) => { const a = el('a', text, cls); a.href = url; a.target = '_blank'; a.rel = 'noopener'; return a; };
+const fallback = [...row.querySelectorAll('.card')].slice(1);
+const journeys = [q('.journey'), q('#profile .box')];
+const starter = journeys.map(n => [...n.childNodes]);
+
+function profileProjects() {
+  q('#plist').replaceChildren(...[...row.querySelectorAll('.card:not([hidden])')].slice(1).map(c => {
+    const t = el('article', '', 'box');
+    t.append(el('b', c.querySelector('h3').textContent), el('span', c.querySelector('.tag').textContent, 'mono'), el('p', c.querySelector('.meta + p').textContent));
+    c.querySelectorAll('a').forEach(a => t.append(link(a.href, a.classList.contains('go') ? 'Open ↗' : a.textContent)));
+    return t;
+  }));
+}
+function showProjects(list) {
+  row.querySelectorAll('.live').forEach(n => n.remove());
+  fallback.forEach(c => c.hidden = list.length > 0);
+  list.forEach((p, i) => {
+    const card = el('article', '', 'card live'), shot = el('div', '', 'shot'), meta = el('div', '', 'meta');
+    if (!i) card.append(el('p', '~/live · featured builds', 'mono'));
+    shot.append(el('i', p.title));
+    if (safe(p.imageUrl)) {
+      const img = el('img'); img.src = p.imageUrl; img.alt = p.title; img.onerror = () => img.remove(); shot.append(img);
+    }
+    const url = safe(p.liveUrl) || safe(p.githubUrl);
+    if (url) { const a = link(url, '', 'go'); a.setAttribute('aria-label', 'Open ' + p.title); a.append(el('span', 'Open ↗')); shot.append(a); }
+    meta.append(el('h3', p.title), el('span', p.tag, 'tag'));
+    card.append(shot, meta, el('p', p.description));
+    if (safe(p.liveUrl) && safe(p.githubUrl)) card.append(link(p.githubUrl, 'GitHub ↗', 'mono'));
+    row.append(card);
+  });
+  profileProjects(); go(target);
+}
+function showJourney(list) {
+  if (!list.length) return journeys.forEach((n, i) => n.replaceChildren(...starter[i]));
+  journeys[0].replaceChildren(...list.map(j => {
+    const d = el('details'); d.name = 'j'; d.append(el('summary', j.title), el('p', j.description)); return d;
+  }));
+  journeys[1].replaceChildren(...list.map(j => {
+    const d = el('div', '', 'line'); d.append(el('b', j.title), el('span', j.description)); return d;
+  }));
+}
+
+const done = () => document.body.classList.remove('loading');
+profileProjects();
+if (!firebaseConfig.apiKey.startsWith('PASTE')) {
+  document.body.classList.add('loading');
+  setTimeout(done, 6000);
+  try {
+    const [{ initializeApp }, fs] = await Promise.all([import(V + 'app.js'), import(V + 'firestore.js')]);
+    const db = fs.getFirestore(initializeApp(firebaseConfig));
+    const watch = (name, show) => fs.onSnapshot(fs.query(fs.collection(db, name), fs.orderBy('order')),
+      s => { show(s.docs.map(d => d.data())); done(); }, e => { console.warn(e); done(); });
+    watch('projects', showProjects);
+    watch('journey', showJourney);
+  } catch (e) { console.warn(e); done(); }
+}
+</script>
+</body>
+</html>

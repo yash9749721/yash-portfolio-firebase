@@ -1,0 +1,14 @@
+# OS / editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+
+# Tooling
+node_modules/
+.vercel/
+.env
+.env.*
+
+# Local previews
+preview/
