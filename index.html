@@ -6,10 +6,10 @@
 <title>Yash Singh | Portfolio</title>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600&family=Geist+Mono&display=swap" rel="stylesheet">
 <style>
-:root{box-sizing:border-box;color-scheme:dark;--bg:#0e0e10;--text:#ededee;--mute:#8b8b93;--line:rgba(255,255,255,.15);padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{box-sizing:border-box;color-scheme:dark;--bg:#061322;--text:#eef4fa;--mute:#9eb4c9;--line:rgba(170,210,255,.18);padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--text);font:400 15px/1.6 Geist,system-ui,sans-serif}
+body{background:radial-gradient(120% 90% at 50% 20%,#0e3152 0%,#071b2e 55%,#040f1c 100%) fixed,var(--bg);color:var(--text);font:400 15px/1.6 Geist,system-ui,sans-serif}
 body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:9;opacity:.045;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 a{color:inherit;text-decoration:none}
 .mono,summary,.menu,.tag,footer{font-family:'Geist Mono',monospace;font-size:13px}
@@ -18,7 +18,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%}
 :focus-visible{outline:2px solid #fff;outline-offset:3px}
 
 .menu{position:fixed;top:calc(20px + env(safe-area-inset-top,0px));left:20px;z-index:5}
-.menu summary,.menu div{background:rgba(20,20,23,.85);border:1px solid var(--line);list-style:none;cursor:pointer}
+.menu summary,.menu div{background:rgba(8,24,42,.86);border:1px solid var(--line);list-style:none;cursor:pointer}
 .menu summary{display:inline-block;border-radius:99px;padding:7px 18px}
 .menu div{display:grid;margin-top:8px;border-radius:14px;padding:8px;min-width:170px}
 .menu[open] div{animation:drop .25s ease-out}
@@ -26,15 +26,15 @@ canvas{position:fixed;inset:0;width:100%;height:100%}
 .menu a:hover{background:#ffffff14}
 @keyframes drop{from{opacity:0;transform:translateY(-6px)}}
 
-main{position:fixed;inset:0;overflow:clip}
+main{position:fixed;inset:0;overflow:clip;touch-action:none}
 .hero{position:absolute;z-index:1;left:clamp(20px,5vw,72px);top:50%;translate:0 -50%;width:min(360px,34vw)}
 .sig{position:absolute;top:-65px;left:40px;width:250px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;opacity:.13}
 .who{display:flex;gap:14px;align-items:center;position:relative}
-.avatar{width:62px;height:62px;border-radius:50%;background:#222227;border:1px solid var(--line);display:grid;place-items:center;overflow:hidden}
+.avatar{width:62px;height:62px;border-radius:50%;background:#0d233a;border:1px solid var(--line);display:grid;place-items:center;overflow:hidden}
 .avatar img{width:100%;height:100%;object-fit:cover}
 h1{font-size:26px;letter-spacing:-.02em;line-height:1.2}
 .bio{margin:22px 0}
-.bio b{font:400 13px 'Geist Mono',monospace;background:#ffffff14;border-radius:6px;padding:2px 6px}
+.bio b{font:400 13px 'Geist Mono',monospace;background:#7ec8ff1a;border-radius:6px;padding:2px 6px}
 .journey{margin:8px 0 18px}
 .journey details{padding-left:14px}
 summary{cursor:pointer;padding:4px 0}
@@ -47,7 +47,7 @@ summary{cursor:pointer;padding:4px 0}
 .row{position:absolute;z-index:2;top:0;bottom:0;left:0;width:max-content;display:flex;align-items:center;gap:36px;padding:0 8vw 0 max(440px,42vw);will-change:transform;pointer-events:none}
 .card{width:min(580px,44vw,82vh);flex:none;pointer-events:auto}
 .card h3{font-size:16px;font-weight:600}
-.shot{aspect-ratio:4/3;border-radius:22px;border:1px solid var(--line);background:#17171b;padding:8%;overflow:hidden;margin:10px 0 14px;display:flex;flex-direction:column;justify-content:center;gap:12px;transition:transform .35s}
+.shot{aspect-ratio:4/3;border-radius:22px;border:1px solid var(--line);background:#0b1c30;padding:8%;overflow:hidden;margin:10px 0 14px;display:flex;flex-direction:column;justify-content:center;gap:12px;transition:transform .35s}
 .card:hover .shot{transform:translate3d(0,-6px,0)}
 .shot.light{background:#e9e9e4;color:#19191c}
 .shot i{display:block;font-style:normal;border-radius:10px;padding:10px 14px;background:#ffffff12;font:13px 'Geist Mono',monospace}
@@ -56,7 +56,7 @@ summary{cursor:pointer;padding:4px 0}
 .card p{color:var(--mute);font-size:13px}
 
 .scrub{position:fixed;z-index:4;left:50%;translate:-50% 0;bottom:calc(20px + env(safe-area-inset-bottom,0px));width:min(380px,78vw);height:46px}
-.scrub::before{content:'';position:absolute;left:0;right:0;top:16px;height:14px;border-radius:99px;background:linear-gradient(#111114,#2a2a30);box-shadow:inset 0 2px 4px #000,0 1px 0 #ffffff1c}
+.scrub::before{content:'';position:absolute;left:0;right:0;top:16px;height:14px;border-radius:99px;background:linear-gradient(#061320,#16324f);box-shadow:inset 0 2px 4px #000,0 1px 0 #8cc8ff2b}
 .scrub input{position:absolute;inset:0;width:100%;height:46px;appearance:none;background:none;cursor:grab;z-index:2}
 .scrub input::-webkit-slider-thumb{appearance:none;width:46px;height:46px;opacity:0}
 .scrub input::-moz-range-thumb{width:46px;height:46px;opacity:0}
@@ -85,21 +85,21 @@ summary{cursor:pointer;padding:4px 0}
 .me{align-items:center;text-align:center}
 .me h2{font-size:clamp(26px,3vw,40px)}
 .avatar.big{width:110px;height:110px;font-size:26px;flex:none}
-.pill,button{border:1px solid var(--line);border-radius:99px;padding:8px 18px;font:13px 'Geist Mono',monospace;background:#1b1b20;color:var(--text);cursor:pointer}
+.pill,button{border:1px solid var(--line);border-radius:99px;padding:8px 18px;font:13px 'Geist Mono',monospace;background:#0d233a;color:var(--text);cursor:pointer}
 .go{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:flex-end;padding:14px;z-index:1}
-.go span{background:#0e0e10;color:#fff;border-radius:99px;padding:6px 14px;font:12px 'Geist Mono',monospace}
+.go span{background:#061322;color:#fff;border-radius:99px;padding:6px 14px;font:12px 'Geist Mono',monospace}
 .shot>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .page{display:none;position:relative;z-index:2;max-width:880px;margin:0 auto;padding:90px 20px 80px}
 [data-view=profile] #profile,[data-view=admin] #admin{display:block;animation:drop .5s ease-out}
 [data-view] main,[data-view] .scrub{display:none}
 .page section{margin-top:52px}
 .page h2{font-size:22px;margin-bottom:16px}
-.box{background:#17171bdd;border:1px solid var(--line);border-radius:22px;padding:24px;display:grid;gap:14px}
+.box{background:#0b1d32dd;border:1px solid var(--line);border-radius:22px;padding:24px;display:grid;gap:14px}
 #login[hidden]{display:none}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
 .tiles img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px}
 .tiles a,.box>a{text-decoration:underline}
-input:not([type=range]),select,textarea{width:100%;font:inherit;background:#0e0e10;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px}
+input:not([type=range]),select,textarea{width:100%;font:inherit;background:#061322;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px}
 .loading .card:not(:first-child) .shot{animation:pulse 1s ease-in-out infinite alternate}
 .loading .card:not(:first-child) :is(.shot>*,h3,p,.tag),.loading .journey{visibility:hidden}
 @keyframes pulse{to{opacity:.4}}
@@ -107,25 +107,31 @@ input:not([type=range]),select,textarea{width:100%;font:inherit;background:#0e0e
 .pill:hover,.menu summary:hover,.go:hover span{background:linear-gradient(180deg,#ffffff33,#ffffff12)}
 .pill:active,.menu summary:active,.go:active span{scale:.96;box-shadow:inset 0 1px 0 #ffffff47,0 1px 0 #00000080,0 4px 10px #0006}
 .menu summary,.menu div{-webkit-backdrop-filter:blur(20px) saturate(165%);backdrop-filter:blur(20px) saturate(165%)}
-.shot:not(.light){background-color:#17171bb8;background-image:linear-gradient(145deg,#ffffff17,#ffffff05 55%);border-color:#ffffff24}
+.shot:not(.light){background-color:#0b1d32c2;background-image:linear-gradient(145deg,#ffffff17,#ffffff05 55%);border-color:#a8d4ff26}
 .shot,.box{box-shadow:0 24px 60px #0000007a,inset 0 1px 0 #ffffff33}
-.box{background:linear-gradient(145deg,#ffffff14,#ffffff08);border-color:#ffffff24}
+.box{background:linear-gradient(145deg,#12304f88,#071626b8);border-color:#a8d4ff29}
 .orb{position:fixed;width:70vmax;height:70vmax;border-radius:50%;pointer-events:none;z-index:-1;background:radial-gradient(closest-side,var(--c),transparent);animation:drift 24s ease-in-out infinite alternate;will-change:transform}
 @keyframes drift{to{transform:translate3d(14vw,10vh,0) scale(1.15)}}
 .hero{will-change:filter,opacity}
 @media(prefers-reduced-motion:reduce){.orb{animation:none}.pill,.menu summary{transition:none}}
 @media(max-width:760px){
-  main{position:relative;overflow:visible;padding:110px 0 110px}
-  .hero,.row{position:relative;left:0;top:0;translate:none;width:auto}
-  .hero{padding:0 20px;filter:none!important;opacity:1!important}
-  .row{padding:50px 20px 0;gap:18px;align-items:flex-start;overflow-x:auto;pointer-events:auto;transform:none!important;scrollbar-width:none}
-  .card{width:82vw}
+  .hero{left:20px;width:min(360px,calc(100vw - 40px))}
+  .sig{left:10px;width:200px}
+  .row{padding:0 9vw 0 100vw;gap:20px}
+  .card{width:min(82vw,66vh)}
+  .me{gap:8px;padding:6%}
+  .me .avatar.big{width:76px;height:76px;font-size:20px}
+  .me h2{font-size:24px}
+}
+@media(max-width:760px) and (max-height:620px){
+  .bio{margin:12px 0}
+  .journey{margin:6px 0 10px}
 }
 </style>
 </head>
 <body>
-<div class="orb" style="--c:#e8792b30;top:-30vmax;right:-20vmax"></div>
-<div class="orb" style="--c:#2f8f9d33;bottom:-35vmax;left:-20vmax;animation-delay:-9s"></div>
+<div class="orb" style="--c:#1d6fa542;top:-30vmax;right:-20vmax"></div>
+<div class="orb" style="--c:#2aa8b836;bottom:-35vmax;left:-20vmax;animation-delay:-9s"></div>
 <canvas id="pond" aria-hidden="true"></canvas>
 
 <details class="menu"><summary>contact ⌄</summary><div>
@@ -192,16 +198,14 @@ input:not([type=range]),select,textarea{width:100%;font:inherit;background:#0e0e
 <div id="cur" class="blob" aria-hidden="true"></div><div id="dot" aria-hidden="true"></div>
 <script>
 const $ = s => document.querySelector(s);
-const row = $('.row'), hero = $('.hero'), scrub = $('.scrub input'), knob = $('.knob'), menu = $('.menu');
-const wide = matchMedia('(min-width:761px)');
+const mainEl = $('main'), row = $('.row'), hero = $('.hero'), scrub = $('.scrub input'), knob = $('.knob'), menu = $('.menu');
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-let target = 0, pos = 0;
+let target = 0, pos = 0, scrubbing = false;
 // Layout is measured only when it changes, never inside the animation loop
-let maxX = 0, spanX = 0, barW = 0, lastPos = -1, lastBlur = -1;
+let maxX = 0, barW = 0, lastPos = -1, lastBlur = -1;
 const max = () => maxX;
 function measure() {
   maxX = Math.max(0, row.scrollWidth - innerWidth);
-  spanX = row.scrollWidth - row.clientWidth;
   barW = scrub.parentElement.clientWidth;
   lastPos = -1;
 }
@@ -214,24 +218,48 @@ new MutationObserver(remeasure).observe(row, { childList: true, subtree: true, a
 addEventListener('resize', remeasure);
 
 addEventListener('wheel', e => {
-  if (!wide.matches || e.ctrlKey || document.documentElement.dataset.view) return;
+  if (e.ctrlKey || document.documentElement.dataset.view) return;
   e.preventDefault();
   scrub.blur();
   go(target + (Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY) * (e.deltaMode ? 30 : 1));
 }, { passive: false });
-const span = () => spanX;
+scrub.addEventListener('pointerdown', () => { scrubbing = true; });
+scrub.addEventListener('touchstart', () => { scrubbing = true; }, { passive: true });
+addEventListener('pointerup', () => { scrubbing = false; });
+addEventListener('touchend', () => { scrubbing = false; }, { passive: true });
+addEventListener('touchcancel', () => { scrubbing = false; }, { passive: true });
+scrub.addEventListener('change', () => { scrubbing = false; });
 scrub.addEventListener('input', () => {
-  if (wide.matches) go(scrub.value / 1000 * max());
-  else row.scrollLeft = scrub.value / 1000 * span();
+  go(scrub.value / 1000 * max());
 });
-row.addEventListener('touchstart', () => scrub.blur(), { passive: true });
+let sx = 0, sy = 0, tx = 0, ty = 0, swiping = false, moved = false;
+mainEl.addEventListener('touchstart', e => {
+  if (e.touches.length !== 1 || document.documentElement.dataset.view) { swiping = false; return; }
+  scrub.blur();
+  sx = tx = e.touches[0].clientX; sy = ty = e.touches[0].clientY;
+  swiping = true; moved = false;
+}, { passive: true });
+mainEl.addEventListener('touchmove', e => {
+  if (!swiping || e.touches.length !== 1) return;
+  const x = e.touches[0].clientX, y = e.touches[0].clientY;
+  if (!moved) {
+    if (Math.hypot(x - sx, y - sy) < 6) return;
+    moved = true;
+  }
+  const dx = tx - x, dy = ty - y;
+  tx = x; ty = y;
+  e.preventDefault();
+  go(target + (Math.abs(dx) > Math.abs(dy) ? dx : dy));
+}, { passive: false });
+mainEl.addEventListener('touchend', () => { swiping = false; }, { passive: true });
+mainEl.addEventListener('touchcancel', () => { swiping = false; }, { passive: true });
 addEventListener('keydown', e => {
   if (e.target === scrub) return;
   if (e.key === 'ArrowRight') go(target + 300);
   if (e.key === 'ArrowLeft') go(target - 300);
   if (e.key === 'Escape') menu.open = false;
 });
-row.addEventListener('focusin', e => wide.matches && go(e.target.offsetLeft - innerWidth / 2 + e.target.offsetWidth / 2));
+row.addEventListener('focusin', e => go(e.target.offsetLeft - innerWidth / 2 + e.target.offsetWidth / 2));
 addEventListener('click', e => { if (!menu.contains(e.target)) menu.open = false; });
 /* Koi pond */
 const canvas = $('#pond'), ctx = canvas.getContext('2d');
@@ -247,11 +275,51 @@ addEventListener('resize', size);
 size();
 
 const widths = [9, 15, 18, 18, 16, 13, 10, 7, 4, 3];
+const causticPat = (() => {
+  const S = 128, c = document.createElement('canvas');
+  c.width = c.height = S;
+  const g = c.getContext('2d'), img = g.createImageData(S, S), d = img.data, pts = [];
+  for (let gy = 0; gy < 3; gy++) for (let gx = 0; gx < 4; gx++) {
+    const i = gy * 4 + gx;
+    pts.push({ x: (gx + .2 + .6 * Math.abs(Math.sin(i * 12.9898))) / 4, y: (gy + .2 + .6 * Math.abs(Math.sin(i * 78.233))) / 3 });
+  }
+  for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
+    const u = x / S, v = y / S; let d1 = 9, d2 = 9;
+    for (const p of pts) {
+      let dx = Math.abs(u - p.x); if (dx > .5) dx = 1 - dx;
+      let dy = Math.abs(v - p.y); if (dy > .5) dy = 1 - dy;
+      const dist = Math.hypot(dx, dy);
+      if (dist < d1) { d2 = d1; d1 = dist; } else if (dist < d2) d2 = dist;
+    }
+    const ridge = Math.pow(Math.max(0, 1 - (d2 - d1) * 7.5), 2.5);
+    const k = (y * S + x) * 4;
+    d[k] = 115; d[k + 1] = 212; d[k + 2] = 255; d[k + 3] = Math.round(ridge * 255);
+  }
+  g.putImageData(img, 0, 0);
+  return ctx.createPattern(c, 'repeat');
+})();
+function drawWater(t) {
+  if (!causticPat) return;
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
+  ctx.imageSmoothingEnabled = true;
+  for (const [sc, vx, vy, a] of [[3.2, 9, 6, .095], [4.4, -7, 11, .065]]) {
+    const p = 128 * sc, ox = ((t * vx) % p + p) % p, oy = ((t * vy) % p + p) % p;
+    ctx.globalAlpha = a;
+    ctx.save();
+    ctx.translate(ox - p, oy - p);
+    ctx.scale(sc, sc);
+    ctx.fillStyle = causticPat;
+    ctx.fillRect(0, 0, W / sc + 256, H / sc + 256);
+    ctx.restore();
+  }
+  ctx.restore();
+}
 const fish = [
   ['#e8e6e0', '#d9532c'], ['#e8792b', '#f3b15f'], ['#e8e6e0', '#222'], ['#e8e6e0', '#e8792b']
 ].map(([base, spot], i) => {
   const x = W * (.2 + i * .22), y = H * (.25 + (i % 2) * .5);
-  return { base, spot, x, y, a: i * 1.7, seed: i * 9, speed: 24 + i * 4, spine: widths.map((_, k) => ({ x: x - Math.cos(i * 1.7) * k * 12, y: y - Math.sin(i * 1.7) * k * 12 })) };
+  return { base, spot, x, y, a: i * 1.7, seed: i * 9, wake: i * .45, speed: 24 + i * 4, spine: widths.map((_, k) => ({ x: x - Math.cos(i * 1.7) * k * 12, y: y - Math.sin(i * 1.7) * k * 12 })) };
 });
 
 const oval = (x, y, rx, ry, a) => { ctx.beginPath(); ctx.ellipse(x, y, rx, ry, a, 0, 7); ctx.fill(); };
@@ -266,6 +334,11 @@ function drawFish(f, t, dt) {
   if (scared) f.a += Math.sin(Math.atan2(f.y - my, f.x - mx) - f.a) * 3 * dt;
   const v = f.speed * (scared ? 2.4 : 1);
   f.x += Math.cos(f.a) * v * dt; f.y += Math.sin(f.a) * v * dt;
+  f.wake -= dt * (scared ? 3.2 : 1);
+  if (f.wake <= 0) {
+    f.wake = 1.4 + (f.seed % 5) * .2;
+    ripples.push({ x: f.x, y: f.y, t: performance.now(), r: 52, a: .16, dur: 1700 });
+  }
   const s = f.spine;
   s[0] = { x: f.x, y: f.y };
   for (let k = 1; k < s.length; k++) {
@@ -281,20 +354,31 @@ function drawFish(f, t, dt) {
   const side = (k, d) => [p[k].x - Math.sin(p[k].a) * widths[k] * d, p[k].y + Math.cos(p[k].a) * widths[k] * d];
   const end = p[9];
 
+  ctx.save();
+  ctx.translate(7, 11);
+  ctx.fillStyle = '#020914';
+  ctx.globalAlpha = .28;
+  ctx.beginPath();
+  ctx.moveTo(p[0].x + Math.cos(p[0].a) * 13, p[0].y + Math.sin(p[0].a) * 13);
+  p.forEach((_, k) => ctx.lineTo(...side(k, 1)));
+  for (let k = 9; k >= 0; k--) ctx.lineTo(...side(k, -1));
+  ctx.closePath(); ctx.fill();
+  ctx.restore();
+
   ctx.fillStyle = f.base;
-  ctx.globalAlpha = .18;
+  ctx.globalAlpha = .22;
   for (const d of [-1, 1]) {
     oval(...side(2, d * 1.3), 13, 6, p[2].a + d * .8);
     oval(end.x - Math.cos(end.a + d * .45) * 16, end.y - Math.sin(end.a + d * .45) * 16, 20, 6, end.a + d * .45);
   }
-  ctx.globalAlpha = .34;
+  ctx.globalAlpha = .40;
   ctx.save();
   ctx.beginPath();
   ctx.moveTo(p[0].x + Math.cos(p[0].a) * 13, p[0].y + Math.sin(p[0].a) * 13);
   p.forEach((_, k) => ctx.lineTo(...side(k, 1)));
   for (let k = 9; k >= 0; k--) ctx.lineTo(...side(k, -1));
   ctx.closePath(); ctx.fill(); ctx.clip();
-  ctx.fillStyle = f.spot; ctx.globalAlpha = .6;
+  ctx.fillStyle = f.spot; ctx.globalAlpha = .68;
   oval(p[1].x, p[1].y, 12, 9, p[1].a);
   oval(...side(4, .6), 17, 11, p[4].a);
   oval(...side(6, -.5), 12, 8, p[6].a);
@@ -305,7 +389,11 @@ function drawFish(f, t, dt) {
 const cur = $('#cur'), dot = $('#dot');
 const fine = matchMedia('(hover: hover) and (pointer: fine)').matches && !still;
 let mx = -999, my = -999, cx = 0, cy = 0, cw = 36, ch = 36, over = null, ripples = [];
-addEventListener('pointerdown', e => ripples.push({ x: e.clientX, y: e.clientY, t: performance.now() }));
+addEventListener('pointerdown', e => {
+  const now = performance.now();
+  ripples.push({ x: e.clientX, y: e.clientY, t: now, r: 95, a: .42, dur: 1100 });
+  ripples.push({ x: e.clientX, y: e.clientY, t: now + 140, r: 70, a: .26, dur: 1050 });
+});
 if (fine) {
   addEventListener('pointermove', e => {
     mx = e.clientX; my = e.clientY; over = e.target;
@@ -363,34 +451,33 @@ if (fine) {
 let last = performance.now(), first = true;
 function frame(now) {
   const dt = Math.min(.05, (now - last) / 1000); last = now;
-  if (wide.matches) {
-    pos += (target - pos) * (still ? 1 : 1 - Math.pow(.88, dt * 60));
-    if (Math.abs(target - pos) < .1) pos = target;
-    const blur = Math.round(Math.min(1, pos / 400) * 6);
-    if (blur !== lastBlur) {
-      lastBlur = blur;
-      hero.style.filter = blur ? `blur(${blur}px)` : '';
-      hero.style.opacity = 1 - blur * .11;
-    }
+  pos += (target - pos) * (still ? 1 : 1 - Math.pow(.88, dt * 60));
+  if (Math.abs(target - pos) < .1) pos = target;
+  const blur = Math.round(Math.min(1, pos / 400) * 6);
+  if (blur !== lastBlur) {
+    lastBlur = blur;
+    hero.style.filter = blur ? `blur(${blur}px)` : '';
+    hero.style.opacity = 1 - blur * .11;
   }
-  const end = wide.matches ? max() : span();
-  const at = end > 0 ? Math.min(1, (wide.matches ? pos : row.scrollLeft) / end) : 0;
-  const key = wide.matches ? pos : row.scrollLeft;
-  if (key !== lastPos) {
-    lastPos = key;
-    if (wide.matches) row.style.transform = `translate3d(${-pos}px,0,0)`;
-    if (document.activeElement !== scrub) scrub.value = at * 1000;
+  const end = max();
+  const at = end > 0 ? Math.min(1, pos / end) : 0;
+  if (pos !== lastPos) {
+    lastPos = pos;
+    row.style.transform = `translate3d(${-pos}px,0,0)`;
+    if (!scrubbing && document.activeElement !== scrub) scrub.value = at * 1000;
     knob.style.transform = `translate3d(${at * (barW - 46)}px,0,0)`;
     knob.firstElementChild.style.transform = `rotate(${at * 720}deg)`;
   }
   if (!still || first) {
     ctx.clearRect(0, 0, W, H);
+    drawWater(now / 1000);
     fish.forEach(f => drawFish(f, now / 1000, dt));
-    ripples = ripples.filter(r => now - r.t < 900);
+    ripples = ripples.filter(r => now - r.t < (r.dur || 900));
     ripples.forEach(r => {
-      const k = (now - r.t) / 900;
-      ctx.globalAlpha = (1 - k) * .35; ctx.strokeStyle = '#fff';
-      ctx.beginPath(); ctx.arc(r.x, r.y, 8 + k * 90, 0, 7); ctx.stroke();
+      if (now < r.t) return;
+      const k = (now - r.t) / (r.dur || 900);
+      ctx.globalAlpha = (1 - k) * (r.a || .35); ctx.strokeStyle = '#bce8ff';
+      ctx.beginPath(); ctx.arc(r.x, r.y, 8 + k * (r.r || 90), 0, 7); ctx.stroke();
     });
     ctx.globalAlpha = 1;
     first = false;
