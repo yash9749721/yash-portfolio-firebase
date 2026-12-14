@@ -386,7 +386,7 @@ function showProjects(list) {
     const card = el('article', '', 'card live'), shot = el('div', '', 'shot'), meta = el('div', '', 'meta');
     if (!i) card.append(el('p', '~/live · featured builds', 'mono'));
     shot.append(el('i', p.title));
-    if (safe(p.imageUrl)) {
+    if (safe(p.imageUrl) || /^data:image\/(webp|jpeg);base64,/.test(p.imageUrl || '')) {
       const img = el('img'); img.src = p.imageUrl; img.alt = p.title; img.onerror = () => img.remove(); shot.append(img);
     }
     const url = safe(p.liveUrl) || safe(p.githubUrl);

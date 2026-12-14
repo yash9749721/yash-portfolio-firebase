@@ -26,6 +26,9 @@ main{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:24px;max-width:
 small,.mono{color:#8b8b93;font:12px 'Geist Mono',monospace}
 .shot{aspect-ratio:4/3;border:1px solid #ffffff26;border-radius:22px;background:#17171b;display:grid;place-items:center;overflow:hidden}
 .shot img{width:100%;height:100%;object-fit:cover}
+#drop{display:block;border:1px dashed #ffffff4d;border-radius:14px;padding:18px;text-align:center;cursor:pointer}
+#drop.over,#drop:focus-within{border-color:#fff;background:#ffffff0d}
+#file{position:absolute;opacity:0;width:1px;height:1px}
 dialog{margin:auto;color:inherit;background:#141417;border:1px solid #ffffff26;border-radius:16px;padding:22px}
 #toast{position:fixed;bottom:20px;right:20px;background:#ededee;color:#0e0e10;border-radius:10px;padding:10px 16px}
 @media(max-width:760px){main{grid-template-columns:1fr}}
@@ -48,7 +51,10 @@ dialog{margin:auto;color:inherit;background:#141417;border:1px solid #ffffff26;b
       <input name="title" placeholder="Title" aria-label="Title" required maxlength="80">
       <input name="tag" class="p" placeholder="Tag, e.g. Web App · Hackathon" aria-label="Tag">
       <textarea name="description" placeholder="Short description" aria-label="Description" maxlength="200"></textarea>
-      <input name="imageUrl" class="p" type="url" placeholder="Image URL (https://)" aria-label="Image URL">
+      <label id="drop" class="p">Drop an image here, or click to choose<input id="file" type="file" accept="image/*"></label>
+      <small class="p" id="imgstatus" role="status"></small>
+      <button type="button" class="p" id="noimg">Remove image</button>
+      <input name="imageUrl" class="p" type="url" placeholder="Or paste an image URL (https://)" aria-label="Image URL">
       <input name="liveUrl" class="p" type="url" placeholder="Live URL (optional)" aria-label="Live URL">
       <input name="githubUrl" class="p" type="url" placeholder="GitHub URL (optional)" aria-label="GitHub URL">
       <input name="order" type="number" placeholder="Display order" aria-label="Display order">
@@ -72,7 +78,7 @@ const [{ initializeApp }, A, F] = await Promise.all(['app', 'auth', 'firestore']
 const app = initializeApp(firebaseConfig), auth = A.getAuth(app), db = F.getFirestore(app);
 const form = q('editor');
 const data = { projects: [], journey: [] };
-let tab = 'projects', editing = null, stops = [];
+let tab = 'projects', editing = null, stops = [], picked = '', job = 0;
 
 async function busy(button, task, ok) {
   button.disabled = true; button.classList.add('busy');
@@ -86,20 +92,85 @@ const btn = (text, fn, off) => { const b = el('button', text); b.type = 'button'
 function preview() {
   const v = Object.fromEntries(new FormData(form));
   q('pt').textContent = v.title || 'Title'; q('pg').textContent = v.tag; q('pd').textContent = v.description;
-  const url = v.imageUrl || '';
+  const url = picked || v.imageUrl || '';
   if (q('shot').dataset.url === url && q('shot').hasChildNodes()) return;
   q('shot').dataset.url = url;
-  if (!url.startsWith('https://')) return q('shot').replaceChildren(el('span', 'No image yet'));
+  if (!/^(https:\/\/|data:image\/)/.test(url)) return q('shot').replaceChildren(el('span', 'No image yet'));
   const img = el('img'); img.alt = 'Card preview';
   img.onerror = () => q('shot').replaceChildren(el('span', 'Image could not load. Use a direct https link.'));
   img.src = url; q('shot').replaceChildren(img);
 }
-form.oninput = preview;
+form.oninput = e => {
+  if (e.target.id === 'file') return;
+  if (e.target.name === 'imageUrl') resetUpload();
+  preview();
+};
+
+function resetUpload() {
+  job++; picked = ''; q('file').value = ''; q('imgstatus').textContent = ''; q('save').disabled = false;
+}
+
+// Resize to 1000px wide or less, then lower quality and size until the string is under 250 KB
+async function compress(file) {
+  const bmp = await createImageBitmap(file);
+  const canvas = document.createElement('canvas');
+  let width = Math.min(1000, bmp.width), out = '';
+  for (let tries = 0; tries < 6; tries++, width *= .8) {
+    canvas.width = Math.max(1, Math.round(width));
+    canvas.height = Math.max(1, Math.round(bmp.height * canvas.width / bmp.width));
+    const g = canvas.getContext('2d');
+    const draw = () => g.drawImage(bmp, 0, 0, canvas.width, canvas.height);
+    for (const quality of [.75, .5]) {
+      g.clearRect(0, 0, canvas.width, canvas.height); draw();
+      out = canvas.toDataURL('image/webp', quality);
+      if (!out.startsWith('data:image/webp')) {
+        g.fillStyle = '#fff'; g.fillRect(0, 0, canvas.width, canvas.height); draw();
+        out = canvas.toDataURL('image/jpeg', quality);
+      }
+      if (out.length < 250 * 1024) return out;
+    }
+  }
+  if (out.length > 800 * 1024) throw new Error('This image is too large. Please choose a smaller one.');
+  return out;
+}
+
+async function take(file) {
+  if (!file || tab !== 'projects') return;
+  if (!file.type.startsWith('image/')) return toast('Please choose an image file');
+  const mine = ++job;
+  q('save').disabled = true;
+  q('imgstatus').textContent = 'Compressing…';
+  try {
+    const out = await compress(file);
+    if (mine !== job) return;
+    picked = out;
+    form.elements.imageUrl.value = '';
+    q('imgstatus').textContent = `Image ready (${Math.ceil(out.length / 1024)} KB). Click Save to keep it.`;
+    preview();
+  } catch (e) {
+    if (mine !== job) return;
+    q('imgstatus').textContent = e.name === 'Error' ? e.message : 'Could not read this image. Try a JPG or PNG.';
+  }
+  q('save').disabled = false;
+  q('file').value = '';
+}
+q('file').onchange = e => take(e.target.files[0]);
+q('noimg').onclick = () => { resetUpload(); form.elements.imageUrl.value = ''; preview(); };
+// Stop a missed drop from opening the file and leaving the page
+for (const type of ['dragover', 'drop']) addEventListener(type, e => e.preventDefault());
+q('drop').ondragover = () => q('drop').classList.add('over');
+q('drop').ondragleave = () => q('drop').classList.remove('over');
+q('drop').ondrop = e => { q('drop').classList.remove('over'); take(e.dataTransfer.files[0]); };
 
 function edit(item) {
   editing = item?.id || null;
   form.reset();
+  resetUpload();
   for (const f of form.querySelectorAll('[name]')) f.value = item?.[f.name] ?? (f.name === 'order' ? data[tab].length + 1 : '');
+  if (item?.imageUrl?.startsWith('data:')) {
+    picked = item.imageUrl; form.elements.imageUrl.value = '';
+    q('imgstatus').textContent = `Uploaded image (${Math.ceil(picked.length / 1024)} KB)`;
+  }
   q('mode').textContent = item ? 'Edit ' + item.title : 'Add New ' + (tab === 'projects' ? 'Project' : 'Journey Item');
   preview();
 }
@@ -145,6 +216,7 @@ form.onsubmit = e => {
   const v = Object.fromEntries(new FormData(form));
   if (tab === 'journey') for (const k of ['tag', 'imageUrl', 'liveUrl', 'githubUrl']) delete v[k];
   if (['imageUrl', 'liveUrl', 'githubUrl'].some(k => v[k] && !v[k].startsWith('https://'))) return toast('Links must start with https://');
+  if (tab === 'projects' && picked) v.imageUrl = picked;
   v.order = Number(v.order) || data[tab].length + 1;
   busy(q('save'), async () => {
     if (editing) await F.updateDoc(F.doc(db, tab, editing), v);
