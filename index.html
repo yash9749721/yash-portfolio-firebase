@@ -339,6 +339,18 @@ function drawWater(t) {
     ctx.globalAlpha = .08 + .14 * (.5 + .5 * Math.sin(t * 1.4 + m.s));
     ctx.beginPath(); ctx.arc(x, y, m.r, 0, 7); ctx.fill();
   }
+  ctx.strokeStyle = '#9dd9ff';
+  for (let i = 0; i < 6; i++) {
+    const baseY = H * (.12 + i * .15), amp = 9 + (i % 3) * 4, spd = (i % 2 ? 1 : -1) * (.45 + i * .07);
+    ctx.beginPath();
+    for (let x = -20; x <= W + 20; x += 36) {
+      const y = baseY + Math.sin(x * .0055 + t * spd + i * 1.4) * amp + Math.cos(x * .011 - t * .35 + i) * 3.5;
+      x < 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+    }
+    ctx.globalAlpha = .022; ctx.lineWidth = 10; ctx.stroke();
+    ctx.globalAlpha = .06; ctx.lineWidth = 1.3; ctx.stroke();
+  }
+  ctx.lineWidth = 1;
   ctx.globalAlpha = 1;
 }
 function drawPads(t) {
@@ -383,10 +395,10 @@ function drawFish(f, t, dt, now) {
   if (scared) f.a += Math.sin(Math.atan2(f.y - syp, f.x - sxp) - f.a) * 3.2 * dt;
   const v = f.speed * (scared ? 2.4 : 1);
   f.x += Math.cos(f.a) * v * dt; f.y += Math.sin(f.a) * v * dt;
-  f.wake -= dt * (scared ? 3.2 : 1);
+  f.wake -= dt * (scared ? 2.6 : 1);
   if (f.wake <= 0) {
-    f.wake = 1.4 + (f.seed % 5) * .2;
-    ripples.push({ x: f.x, y: f.y, t: performance.now(), r: 52, a: .16, dur: 1700 });
+    f.wake = .28 + (f.seed % 3) * .04;
+    ripples.push({ x: f.x + Math.cos(f.a) * 6, y: f.y + Math.sin(f.a) * 6, t: now, a: f.a, arc: .92, r: scared ? 54 : 38, op: scared ? .3 : .19, dur: 1400 });
   }
   const s = f.spine;
   s[0] = { x: f.x, y: f.y };
@@ -431,6 +443,23 @@ function drawFish(f, t, dt, now) {
   oval(p[1].x, p[1].y, 12, 9, p[1].a);
   oval(...side(4, .6), 17, 11, p[4].a);
   oval(...side(6, -.5), 12, 8, p[6].a);
+  ctx.restore();
+
+  ctx.save();
+  ctx.strokeStyle = '#bce8ff';
+  ctx.lineWidth = scared ? 1.5 : 1.1;
+  ctx.globalAlpha = scared ? .28 : .17;
+  const nx = p[0].x + Math.cos(p[0].a) * 14, ny = p[0].y + Math.sin(p[0].a) * 14;
+  for (const d of [-1, 1]) {
+    const wa = p[0].a + d * 2.68;
+    ctx.beginPath();
+    ctx.moveTo(nx, ny);
+    ctx.quadraticCurveTo(
+      nx + Math.cos(wa + d * .12) * 20, ny + Math.sin(wa + d * .12) * 20,
+      nx + Math.cos(wa) * (scared ? 54 : 40), ny + Math.sin(wa) * (scared ? 54 : 40)
+    );
+    ctx.stroke();
+  }
   ctx.restore();
 }
 
@@ -527,8 +556,14 @@ function frame(now) {
     ripples.forEach(r => {
       if (now < r.t) return;
       const k = (now - r.t) / (r.dur || 900);
-      ctx.globalAlpha = (1 - k) * (r.a || .35); ctx.strokeStyle = '#bce8ff';
-      ctx.beginPath(); ctx.arc(r.x, r.y, 8 + k * (r.r || 90), 0, 7); ctx.stroke();
+      ctx.strokeStyle = '#bce8ff';
+      if (r.arc) {
+        ctx.globalAlpha = (1 - k) * r.op;
+        ctx.beginPath(); ctx.arc(r.x, r.y, 10 + k * r.r, r.a - r.arc, r.a + r.arc); ctx.stroke();
+      } else {
+        ctx.globalAlpha = (1 - k) * (r.a || .35);
+        ctx.beginPath(); ctx.arc(r.x, r.y, 8 + k * (r.r || 90), 0, 7); ctx.stroke();
+      }
     });
     ctx.globalAlpha = 1;
     first = false;
