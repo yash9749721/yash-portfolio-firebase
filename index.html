@@ -248,14 +248,14 @@ mainEl.addEventListener('touchmove', e => {
     moved = true; tx = x; ty = y; tt = now; return;
   }
   const dx = tx - x, dy = ty - y, dt = Math.max(8, now - tt);
-  const delta = (Math.abs(dx) > Math.abs(dy) ? dx : dy) * 1.65;
+  const delta = (Math.abs(dx) > Math.abs(dy) ? dx : dy) * 1.2;
   vx = vx * .4 + (delta / dt) * .6;
   tx = x; ty = y; tt = now;
   e.preventDefault();
   go(target + delta);
 }, { passive: false });
 const endSwipe = () => {
-  if (swiping && moved && performance.now() - tt < 90) go(target + Math.max(-900, Math.min(900, vx * 240)));
+  if (swiping && moved && performance.now() - tt < 90) go(target + Math.max(-280, Math.min(280, vx * 90)));
   swiping = false;
 };
 mainEl.addEventListener('touchend', endSwipe, { passive: true });
@@ -501,7 +501,7 @@ if (fine) {
 let last = performance.now(), first = true;
 function frame(now) {
   const dt = Math.min(.05, (now - last) / 1000); last = now;
-  pos += (target - pos) * (still ? 1 : 1 - Math.pow(.82, dt * 60));
+  pos += (target - pos) * (still ? 1 : 1 - Math.pow(.86, dt * 60));
   if (Math.abs(target - pos) < .1) pos = target;
   const blur = Math.round(Math.min(1, pos / 400) * 6);
   if (blur !== lastBlur) {
@@ -516,7 +516,7 @@ function frame(now) {
     row.style.transform = `translate3d(${-pos}px,0,0)`;
     if (!scrubbing && document.activeElement !== scrub) scrub.value = at * 1000;
     knob.style.transform = `translate3d(${at * (barW - 46)}px,0,0)`;
-    knob.firstElementChild.style.transform = `rotate(${at * 1080}deg)`;
+    knob.firstElementChild.style.transform = `rotate(${at * 840}deg)`;
   }
   if (!still || first) {
     ctx.clearRect(0, 0, W, H);
