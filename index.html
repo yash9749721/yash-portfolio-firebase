@@ -31,7 +31,7 @@ main{position:fixed;inset:0;overflow:clip;touch-action:none}
 .sig{position:absolute;top:-65px;left:40px;width:250px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;opacity:.13}
 .who{display:flex;gap:14px;align-items:center;position:relative}
 .avatar{width:62px;height:62px;border-radius:50%;background:#0d233a;border:1px solid var(--line);display:grid;place-items:center;overflow:hidden}
-.avatar img{width:100%;height:100%;object-fit:cover}
+.avatar img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
 h1{font-size:26px;letter-spacing:-.02em;line-height:1.2}
 .bio{margin:22px 0}
 .bio b{font:400 13px 'Geist Mono',monospace;background:#7ec8ff1a;border-radius:6px;padding:2px 6px}
@@ -45,7 +45,7 @@ summary{cursor:pointer;padding:4px 0}
 .journey p{color:var(--mute);font-size:13px;padding:0 0 6px 20px}
 
 .row{position:absolute;z-index:2;top:0;bottom:0;left:0;width:max-content;display:flex;align-items:center;gap:36px;padding:0 8vw 0 max(440px,42vw);will-change:transform;pointer-events:none}
-.card{width:min(580px,44vw,82vh);flex:none;pointer-events:auto}
+.card{width:min(580px,44vw,82vh);flex:none;pointer-events:auto;will-change:transform,opacity}
 .card h3{font-size:16px;font-weight:600}
 .shot{aspect-ratio:4/3;border-radius:22px;border:1px solid var(--line);background:#0b1c30;padding:8%;overflow:hidden;margin:10px 0 14px;display:flex;flex-direction:column;justify-content:center;gap:12px;transition:transform .35s}
 .card:hover .shot{transform:translate3d(0,-6px,0)}
@@ -57,10 +57,11 @@ summary{cursor:pointer;padding:4px 0}
 
 .scrub{position:fixed;z-index:4;left:50%;translate:-50% 0;bottom:calc(20px + env(safe-area-inset-bottom,0px));width:min(380px,78vw);height:46px}
 .scrub::before{content:'';position:absolute;left:0;right:0;top:16px;height:14px;border-radius:99px;background:linear-gradient(#061320,#16324f);box-shadow:inset 0 2px 4px #000,0 1px 0 #8cc8ff2b}
+.count{position:absolute;left:50%;top:-20px;translate:-50% 0;font:11px 'Geist Mono',monospace;letter-spacing:.08em;color:var(--mute);pointer-events:none;white-space:nowrap}
 .scrub input{position:absolute;inset:0;width:100%;height:46px;appearance:none;background:none;cursor:grab;z-index:2}
 .scrub input::-webkit-slider-thumb{appearance:none;width:46px;height:46px;opacity:0}
 .scrub input::-moz-range-thumb{width:46px;height:46px;opacity:0}
-.knob{position:absolute;left:0;top:0;width:46px;height:46px;border-radius:50%;box-shadow:0 6px 14px #000;pointer-events:none}
+.knob{position:absolute;left:0;top:0;width:46px;height:46px;border-radius:50%;box-shadow:0 6px 14px #000;pointer-events:none;z-index:3}
 .scrub input:focus-visible+.knob{outline:2px solid #fff;outline-offset:3px}
 .knob span{display:block;width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 50% 14%,#d4ff00 0 3px,transparent 4px),radial-gradient(circle,#3a3a42 0 55%,#000 58%,transparent 60%),repeating-conic-gradient(#8a8a94 0 6deg,#26262c 6deg 12deg)}
 .knob::after{content:'';position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 2px 2px #fff6,inset 0 -4px 6px #000b}
@@ -146,7 +147,7 @@ input:not([type=range]),select,textarea{width:100%;font:inherit;background:#0613
   <section class="hero">
     <svg class="sig" viewBox="0 0 220 110" aria-hidden="true"><path d="M15 20C20 45 35 55 55 22C50 55 38 95 18 100C5 102 10 82 40 70C60 62 80 48 88 52C75 45 62 70 72 74C82 76 88 55 90 50C86 68 88 78 100 70S118 48 120 46C122 58 138 68 122 76C114 80 108 72 118 70C135 72 158 40 162 18C166 2 153 8 151 30L146 78C154 55 170 45 172 58C174 66 166 78 178 76S196 66 210 56"/></svg>
     <!-- Photo: put <img src="photo.jpg" alt="Yash Singh"> inside .avatar, replacing YS -->
-    <div class="who"><div class="avatar">YS</div><div><h1>Yash Singh</h1><p class="mono">B.Tech CSE Student &amp; Builder</p></div></div>
+    <div class="who"><div class="avatar"><img src="photo.png" alt="Yash Singh"></div><div><h1>Yash Singh</h1><p class="mono">B.Tech CSE Student &amp; Builder</p></div></div>
     <p class="bio">Computer Science undergraduate at BML Munjal University who likes to <b>&lt;code/&gt;</b> build for the web, explore <b>✦</b> data and assemble <b>⚡</b> drones, with leadership shaped by NCC.</p>
     <p class="mono">~/journey</p>
     <div class="journey">
@@ -162,7 +163,7 @@ input:not([type=range]),select,textarea{width:100%;font:inherit;background:#0613
   <!-- Screenshots: replace the contents of any .shot with an <img> -->
   <div class="row">
     <article class="card"><p class="mono">~/about</p>
-      <a class="shot me" href="#profile"><span class="avatar big">YS</span><h2>Yash Singh</h2><span class="mono">B.Tech CSE · BML Munjal University</span><span class="pill">Open full profile →</span></a>
+      <a class="shot me" href="#profile"><span class="avatar big"><img src="photo.png" alt="Yash Singh"></span><h2>Yash Singh</h2><span class="mono">B.Tech CSE · BML Munjal University</span><span class="pill">Open full profile →</span></a>
       <div class="meta"><h3>Profile</h3><span class="tag">About · Skills · Certificates</span></div></article>
     <article class="card" tabindex="0"><p class="mono">~/live · featured builds</p>
       <div class="shot"><i>Today’s plan</i><i style="border-left:3px solid #8fd6a8">09:00 · Data structures</i><i style="border-left:3px solid #e8b96a">11:30 · Maths, rescheduled</i><i>Quiz ready: 5 questions</i></div>
@@ -185,7 +186,7 @@ input:not([type=range]),select,textarea{width:100%;font:inherit;background:#0613
 
 <div class="page" id="profile">
   <a class="pill" href="#home">← Back</a>
-  <section class="who"><span class="avatar big">YS</span><div><h1>Yash Singh</h1><p class="mono">B.Tech CSE Student &amp; Builder</p></div></section>
+  <section class="who"><span class="avatar big"><img src="photo.png" alt="Yash Singh"></span><div><h1>Yash Singh</h1><p class="mono">B.Tech CSE Student &amp; Builder</p></div></section>
   <section><p>Motivated and disciplined undergraduate pursuing B.Tech in Computer Science &amp; Engineering at BML Munjal University, with a residential schooling background from Sainik School Rewari. Seeking an internship in Data Science, Web Development, or HR &amp; Operations.</p><p id="cv"></p></section>
   <section><h2>Journey</h2><div class="box"><div class="line"><b>Sainik School Rewari</b><span>Class XII, PCM with Computer Science</span></div><div class="line"><b>NCC ‘A’ &amp; ‘B’ Certificates</b><span>Discipline, peer leadership and team coordination</span></div><div class="line"><b>BML Munjal University</b><span>B.Tech CSE, currently pursuing</span></div><div class="line"><b>Robothon</b><span>Technical Operations Committee</span></div><div class="line"><b>Synora and builds</b><span>Web, vision, mobile and Python projects</span></div></div></section>
   <section><h2>Skills</h2><div class="box"><div><small class="mono">Programming &amp; Web</small><div class="chips"><span>Python</span><span>C/C++</span><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Responsive Design</span><span>Git &amp; GitHub</span></div></div><div><small class="mono">Data Science</small><div class="chips"><span>Pandas</span><span>NumPy</span><span>Exploratory Data Analysis</span><span>SQL</span><span>Data Visualization</span><span>MS Excel</span></div></div><div><small class="mono">HR &amp; Operations</small><div class="chips"><span>Talent Coordination</span><span>Team Leadership</span><span>Documentation</span><span>Structured Communication</span></div></div><div><small class="mono">Hardware</small><div class="chips"><span>UAV / Drone Assembly</span><span>Calibration &amp; Safety</span></div></div><div><small class="mono">Interests</small><div class="chips"><span>Data Science</span><span>Web Development</span><span>HR &amp; Operations</span><span>Unmanned Aerial Systems</span></div></div></div></section>
@@ -193,20 +194,25 @@ input:not([type=range]),select,textarea{width:100%;font:inherit;background:#0613
   <section><h2>Certifications &amp; Leadership</h2><div class="tiles" id="clist"></div></section>
   <section><h2>Contact</h2><div class="box"><a href="mailto:yash974972@gmail.com">yash974972@gmail.com</a><a href="tel:+918168231132">+91 8168231132</a><a href="https://linkedin.com/in/yash-singh-955b8a410" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/yash9749721" target="_blank" rel="noopener">GitHub</a></div></section>
 </div>
-<div class="scrub"><input type="range" min="0" max="1000" value="0" aria-label="Scroll through projects"><div class="knob"><span></span></div></div>
+<div class="scrub"><div class="count" aria-hidden="true"></div><input type="range" min="0" max="1000" value="0" aria-label="Scroll through projects"><div class="knob"><span></span></div></div>
 
 <div id="cur" class="blob" aria-hidden="true"></div><div id="dot" aria-hidden="true"></div>
 <script>
 const $ = s => document.querySelector(s);
-const mainEl = $('main'), row = $('.row'), hero = $('.hero'), scrub = $('.scrub input'), knob = $('.knob'), menu = $('.menu');
+const mainEl = $('main'), row = $('.row'), hero = $('.hero'), scrub = $('.scrub input'), knob = $('.knob'), countEl = $('.count'), menu = $('.menu');
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let target = 0, pos = 0, scrubbing = false;
 // Layout is measured only when it changes, never inside the animation loop
-let maxX = 0, barW = 0, lastPos = -1, lastBlur = -1;
+let maxX = 0, barW = 0, lastPos = -1, lastBlur = -1, cards = [], activeIdx = -1;
 const max = () => maxX;
+const pad2 = n => String(n).padStart(2, '0');
 function measure() {
   maxX = Math.max(0, row.scrollWidth - innerWidth);
   barW = scrub.parentElement.clientWidth;
+  cards = [...row.querySelectorAll('.card:not([hidden])')].map(el => ({
+    el, center: el.offsetLeft + el.offsetWidth / 2
+  }));
+  activeIdx = -1;
   lastPos = -1;
 }
 measure();
@@ -223,12 +229,13 @@ addEventListener('wheel', e => {
   scrub.blur();
   go(target + (Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY) * (e.deltaMode ? 30 : 1));
 }, { passive: false });
+const endScrub = () => { scrubbing = false; };
 scrub.addEventListener('pointerdown', () => { scrubbing = true; });
 scrub.addEventListener('touchstart', () => { scrubbing = true; }, { passive: true });
-addEventListener('pointerup', () => { scrubbing = false; });
-addEventListener('touchend', () => { scrubbing = false; }, { passive: true });
-addEventListener('touchcancel', () => { scrubbing = false; }, { passive: true });
-scrub.addEventListener('change', () => { scrubbing = false; });
+addEventListener('pointerup', endScrub);
+addEventListener('touchend', endScrub, { passive: true });
+addEventListener('touchcancel', endScrub, { passive: true });
+scrub.addEventListener('change', endScrub);
 scrub.addEventListener('input', () => {
   go(scrub.value / 1000 * max());
 });
@@ -546,6 +553,16 @@ function frame(now) {
     if (!scrubbing && document.activeElement !== scrub) scrub.value = at * 1000;
     knob.style.transform = `translate3d(${at * (barW - 46)}px,0,0)`;
     knob.firstElementChild.style.transform = `rotate(${at * 840}deg)`;
+    const mid = pos + innerWidth / 2;
+    let near = 0, nearD = 1e9;
+    cards.forEach((c, i) => {
+      const d = Math.abs(c.center - mid);
+      if (d < nearD) { nearD = d; near = i; }
+    });
+    if (near !== activeIdx) {
+      activeIdx = near;
+      countEl.textContent = cards.length ? `${pad2(near + 1)} / ${pad2(cards.length)}` : '';
+    }
   }
   if (!still || first) {
     ctx.clearRect(0, 0, W, H);
