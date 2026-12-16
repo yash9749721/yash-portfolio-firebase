@@ -171,8 +171,6 @@ input:not([type=range]),select,textarea{width:100%;font:inherit;background:#0613
 .status i{position:relative;width:8px;height:8px;border-radius:50%;background:#57e389;box-shadow:0 0 8px #57e389aa;flex:none}
 .status i::after{content:'';position:absolute;inset:0;border-radius:50%;background:#57e389;animation:ping 2s cubic-bezier(0,0,.2,1) infinite}
 @keyframes ping{75%,100%{transform:scale(2.5);opacity:0}}
-.feed{padding:6px 14px;font-size:12px;-webkit-backdrop-filter:blur(20px) saturate(165%);backdrop-filter:blur(20px) saturate(165%)}
-[data-view] .feed{display:none}
 .card[tabindex]{cursor:pointer}
 .card .hint{display:inline-block;margin-top:6px;font:11px 'Geist Mono',monospace;color:#87ceff;opacity:.85}
 .card:hover .hint{opacity:1;text-decoration:underline}
@@ -216,7 +214,6 @@ input:not([type=range]),select,textarea{width:100%;font:inherit;background:#0613
 </div></details>
 <div class="hud">
   <div class="status"><i aria-hidden="true"></i><span>Open to Internships</span></div>
-  <button type="button" class="pill feed" id="feed">✦ Feed koi</button>
 </div>
 
 <main>
@@ -586,7 +583,6 @@ function dropFood(x, y) {
   ripples.push({ x, y, t: now, r: 65, a: .36, dur: 950 });
   first = true;
 }
-$('#feed').addEventListener('click', () => dropFood(W * (.32 + Math.random() * .36), H * (.32 + Math.random() * .36)));
 mainEl.addEventListener('dblclick', e => {
   if (e.target.closest('a, button, summary, .card')) return;
   getSelection?.()?.removeAllRanges?.();
