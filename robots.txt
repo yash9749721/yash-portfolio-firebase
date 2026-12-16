@@ -3,4 +3,4 @@ Allow: /
 Disallow: /admin
 Disallow: /admin.html
 
-Sitemap: https://yash-portfolio-firebase.vercel.app/sitemap.xml
+Sitemap: https://yash974.vercel.app/sitemap.xml
