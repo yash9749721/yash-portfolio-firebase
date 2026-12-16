@@ -74,6 +74,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%}
 .menu a:hover{background:#ffffff14}
 @keyframes drop{from{opacity:0;transform:translateY(-6px)}}
 
+main,.hud,.menu,.scrub{user-select:none;-webkit-user-select:none}
 main{position:fixed;inset:0;overflow:clip;touch-action:none}
 .hero{position:absolute;z-index:1;left:clamp(20px,5vw,72px);top:50%;translate:0 -50%;width:min(360px,34vw)}
 .sig{position:absolute;top:-65px;left:40px;width:250px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;opacity:.13}
@@ -131,11 +132,13 @@ summary{cursor:pointer;padding:4px 0}
 #cur.blob{animation:morph 3s ease-in-out infinite alternate}
 @keyframes morph{0%{border-radius:58% 42% 55% 45%/45% 55% 45% 55%}50%{border-radius:42% 58% 38% 62%/60% 44% 56% 40%}100%{border-radius:55% 45% 62% 38%/40% 62% 38% 60%}}
 .cur,.cur *{cursor:none!important}
+dialog,dialog *{cursor:auto!important}
+dialog a,dialog button{cursor:pointer!important}
 .me{align-items:center;text-align:center}
 .me h2{font-size:clamp(26px,3vw,40px)}
 .avatar.big{height:clamp(130px,16vw,168px);flex:none}
 .pill,button{border:1px solid var(--line);border-radius:99px;padding:8px 18px;font:13px 'Geist Mono',monospace;background:#0d233a;color:var(--text);cursor:pointer}
-.go{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:flex-end;padding:14px;z-index:1}
+.go{position:absolute;right:14px;bottom:14px;z-index:1}
 .go span{background:#061322;color:#fff;border-radius:99px;padding:6px 14px;font:12px 'Geist Mono',monospace}
 .shot>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .page{display:none;position:relative;z-index:2;max-width:880px;margin:0 auto;padding:90px 20px 80px}
@@ -163,7 +166,27 @@ input:not([type=range]),select,textarea{width:100%;font:inherit;background:#0613
 .orb{position:fixed;width:70vmax;height:70vmax;border-radius:50%;pointer-events:none;z-index:-1;background:radial-gradient(closest-side,var(--c),transparent);animation:drift 24s ease-in-out infinite alternate;will-change:transform}
 @keyframes drift{to{transform:translate3d(14vw,10vh,0) scale(1.15)}}
 .hero{will-change:filter,opacity}
-@media(prefers-reduced-motion:reduce){.orb{animation:none}.pill,.menu summary{transition:none}}
+.hud{position:fixed;top:calc(20px + env(safe-area-inset-top,0px));right:20px;z-index:5;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.status{display:inline-flex;align-items:center;gap:8px;border-radius:99px;padding:7px 14px;background:rgba(8,24,42,.86);border:1px solid var(--line);font:12px 'Geist Mono',monospace;color:var(--text);-webkit-backdrop-filter:blur(20px) saturate(165%);backdrop-filter:blur(20px) saturate(165%);box-shadow:inset 0 1px 0 #ffffff33,0 8px 20px #0006}
+.status i{position:relative;width:8px;height:8px;border-radius:50%;background:#57e389;box-shadow:0 0 8px #57e389aa;flex:none}
+.status i::after{content:'';position:absolute;inset:0;border-radius:50%;background:#57e389;animation:ping 2s cubic-bezier(0,0,.2,1) infinite}
+@keyframes ping{75%,100%{transform:scale(2.5);opacity:0}}
+.feed{padding:6px 14px;font-size:12px;-webkit-backdrop-filter:blur(20px) saturate(165%);backdrop-filter:blur(20px) saturate(165%)}
+[data-view] .feed{display:none}
+.card[tabindex]{cursor:pointer}
+.card .hint{display:inline-block;margin-top:6px;font:11px 'Geist Mono',monospace;color:#87ceff;opacity:.85}
+.card:hover .hint{opacity:1;text-decoration:underline}
+#case{margin:auto;width:min(620px,calc(100vw - 32px));max-height:calc(100dvh - 48px);overflow-y:auto;border:1px solid rgba(135,206,255,.36);border-radius:24px;padding:24px;background:linear-gradient(145deg,#0f2844f2,#061322f5);color:var(--text);box-shadow:0 0 0 1px rgba(135,206,255,.16),0 0 32px rgba(86,180,255,.28),inset 0 1px 0 rgba(255,255,255,.25)}
+#case::backdrop{background:rgba(4,12,24,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#case .c-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px}
+#case .c-head h2{font-size:22px;line-height:1.2;margin-bottom:4px}
+#case .c-shot{aspect-ratio:16/9;margin:0 0 18px;pointer-events:none}
+#case .c-body{display:grid;gap:14px}
+#case .c-sec small{display:block;font:11px 'Geist Mono',monospace;color:#87ceff;margin-bottom:6px;text-transform:uppercase;letter-spacing:.06em}
+#case ul{padding-left:18px;display:grid;gap:5px;color:var(--mute);font-size:14px}
+#case .c-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+#case .c-actions .pill{text-decoration:none}
+@media(prefers-reduced-motion:reduce){.orb,.status i::after{animation:none}.pill,.menu summary{transition:none}}
 @media(max-width:760px){
   .hero{left:20px;width:min(360px,calc(100vw - 40px))}
   .sig{left:10px;width:200px}
@@ -191,6 +214,10 @@ input:not([type=range]),select,textarea{width:100%;font:inherit;background:#0613
   <a href="#profile">Full profile</a>
   <a href="tel:+918168231132">+91 8168231132</a>
 </div></details>
+<div class="hud">
+  <div class="status"><i aria-hidden="true"></i><span>Open to Internships</span></div>
+  <button type="button" class="pill feed" id="feed">✦ Feed koi</button>
+</div>
 
 <main>
   <section class="hero">
@@ -216,19 +243,19 @@ input:not([type=range]),select,textarea{width:100%;font:inherit;background:#0613
       <div class="meta"><h3>Profile</h3><span class="tag">About · Skills · Certificates</span></div></article>
     <article class="card" tabindex="0"><p class="mono">~/live · featured builds</p>
       <div class="shot"><i>Today’s plan</i><i style="border-left:3px solid #8fd6a8">09:00 · Data structures</i><i style="border-left:3px solid #e8b96a">11:30 · Maths, rescheduled</i><i>Quiz ready: 5 questions</i></div>
-      <div class="meta"><h3>Synora AI</h3><span class="tag">Web App · Hackathon</span></div><p>Adaptive study planner with topic quizzes, built around intuitive workflows, responsive interfaces and structured data handling.</p></article>
+      <div class="meta"><h3>Synora AI</h3><span class="tag">Web App · Hackathon</span></div><p>Adaptive study planner with topic quizzes, built around intuitive workflows, responsive interfaces and structured data handling.</p><span class="hint">Case study →</span></article>
     <article class="card" tabindex="0">
       <div class="shot" style="background:radial-gradient(circle at 25% 35%,#e8663d 0 9%,transparent 9.5%),radial-gradient(circle at 72% 55%,#7fbf4d 0 12%,transparent 12.5%),radial-gradient(circle at 55% 22%,#e8c23d 0 6%,transparent 6.5%),#141418;justify-content:space-between"><i style="align-self:flex-end">Leaderboard</i><i style="align-self:flex-start">✋ Hand tracked</i></div>
-      <div class="meta"><h3>FruitNinjaAI</h3><span class="tag">OpenCV · HTML5 Canvas</span></div><p>Hand-tracking game in Python with OpenCV and MediaPipe, ported to the web with Firebase sign-in, leaderboard and admin dashboard.</p></article>
+      <div class="meta"><h3>FruitNinjaAI</h3><span class="tag">OpenCV · HTML5 Canvas</span></div><p>Hand-tracking game in Python with OpenCV and MediaPipe, ported to the web with Firebase sign-in, leaderboard and admin dashboard.</p><span class="hint">Case study →</span></article>
     <article class="card" tabindex="0">
       <div class="shot light"><i>Daily log</i><i>Morning collection ✓</i><i>Evening collection ✓</i><i>+ Add entry</i></div>
-      <div class="meta"><h3>Dairy Management</h3><span class="tag">React Native · Expo</span></div><p>Mobile app for daily logging and record tracking, distributed as an Android APK.</p></article>
+      <div class="meta"><h3>Dairy Management</h3><span class="tag">React Native · Expo</span></div><p>Mobile app for daily logging and record tracking, distributed as an Android APK.</p><span class="hint">Case study →</span></article>
     <article class="card" tabindex="0">
       <div class="shot"><i>$ uv run day_01.py</i><i>Hello, Python!</i><i>$ ruff check .</i><i style="color:#8fd6a8">All checks passed!</i></div>
-      <div class="meta"><h3>30 Days of Python</h3><span class="tag">Python · uv · Ruff</span></div><p>Public GitHub challenge writing daily Python scripts from scratch.</p></article>
+      <div class="meta"><h3>30 Days of Python</h3><span class="tag">Python · uv · Ruff</span></div><p>Public GitHub challenge writing daily Python scripts from scratch.</p><span class="hint">Case study →</span></article>
     <article class="card" tabindex="0">
       <div class="shot light"><i>ESP32 · Bluetooth connected</i><i style="text-align:center">▲</i><i style="text-align:center">◀ &nbsp; ■ &nbsp; ▶</i><i style="text-align:center">▼</i></div>
-      <div class="meta"><h3>ESP32 Robotics</h3><span class="tag">Hardware · C++</span></div><p>Bluetooth motor control and embedded electronics.</p></article>
+      <div class="meta"><h3>ESP32 Robotics</h3><span class="tag">Hardware · C++</span></div><p>Bluetooth motor control and embedded electronics.</p><span class="hint">Case study →</span></article>
     
   </div>
 </main>
@@ -244,11 +271,20 @@ input:not([type=range]),select,textarea{width:100%;font:inherit;background:#0613
   <section><h2>Contact</h2><div class="box"><a href="mailto:yash974972@gmail.com">yash974972@gmail.com</a><a href="tel:+918168231132">+91 8168231132</a><a href="https://linkedin.com/in/yash-singh-955b8a410" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/yash9749721" target="_blank" rel="noopener">GitHub</a></div></section>
 </div>
 <div class="scrub"><div class="count" aria-hidden="true"></div><input type="range" min="0" max="1000" value="0" aria-label="Scroll through projects"><div class="knob"><span></span></div></div>
+<dialog id="case" aria-labelledby="c-title">
+  <div class="c-head"><div><h2 id="c-title"></h2><span class="tag" id="c-tag"></span></div><button type="button" class="pill" id="c-close" aria-label="Close case study">✕ Close</button></div>
+  <div class="shot c-shot" id="c-shot"></div>
+  <div class="c-body">
+    <p id="c-desc"></p>
+    <div class="c-sec" id="c-highlights-wrap"><small>Highlights &amp; Stack</small><ul id="c-highlights"></ul></div>
+    <div class="c-actions" id="c-actions"></div>
+  </div>
+</dialog>
 
 <div id="cur" class="blob" aria-hidden="true"></div><div id="dot" aria-hidden="true"></div>
 <script>
 const $ = s => document.querySelector(s);
-const mainEl = $('main'), row = $('.row'), hero = $('.hero'), scrub = $('.scrub input'), knob = $('.knob'), countEl = $('.count'), menu = $('.menu');
+const mainEl = $('main'), row = $('.row'), hero = $('.hero'), scrub = $('.scrub input'), knob = $('.knob'), countEl = $('.count'), menu = $('.menu'), modal = $('#case');
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let target = 0, pos = 0, scrubbing = false;
 // Layout is measured only when it changes, never inside the animation loop
@@ -273,7 +309,7 @@ new MutationObserver(remeasure).observe(row, { childList: true, subtree: true, a
 addEventListener('resize', remeasure);
 
 addEventListener('wheel', e => {
-  if (e.ctrlKey || document.documentElement.dataset.view) return;
+  if (e.ctrlKey || document.documentElement.dataset.view || modal.open) return;
   e.preventDefault();
   scrub.blur();
   go(target + (Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY) * (e.deltaMode ? 30 : 1));
@@ -288,7 +324,7 @@ scrub.addEventListener('change', endScrub);
 scrub.addEventListener('input', () => {
   go(scrub.value / 1000 * max());
 });
-let sx = 0, sy = 0, tx = 0, ty = 0, tt = 0, vx = 0, swiping = false, moved = false;
+let sx = 0, sy = 0, tx = 0, ty = 0, tt = 0, vx = 0, swiping = false, moved = false, lastSwipe = 0;
 mainEl.addEventListener('touchstart', e => {
   if (e.touches.length !== 1 || document.documentElement.dataset.view) { swiping = false; return; }
   scrub.blur();
@@ -312,12 +348,13 @@ mainEl.addEventListener('touchmove', e => {
 }, { passive: false });
 const endSwipe = () => {
   if (swiping && moved && performance.now() - tt < 90) go(target + Math.max(-280, Math.min(280, vx * 90)));
+  if (swiping && moved) lastSwipe = performance.now();
   swiping = false;
 };
 mainEl.addEventListener('touchend', endSwipe, { passive: true });
 mainEl.addEventListener('touchcancel', () => { swiping = false; }, { passive: true });
 addEventListener('keydown', e => {
-  if (e.target === scrub) return;
+  if (modal.open || e.target === scrub) return;
   if (e.key === 'ArrowRight') go(target + 300);
   if (e.key === 'ArrowLeft') go(target - 300);
   if (e.key === 'Escape') menu.open = false;
@@ -448,8 +485,23 @@ function drawFish(f, t, dt, now) {
   }
   const tap = now < tapUntil, sxp = tap ? tapX : mx, syp = tap ? tapY : my;
   const scared = Math.hypot(f.x - sxp, f.y - syp) < (tap ? 190 : 160);
+  let prey = null, preyD = 360;
+  if (!scared) {
+    for (const q of food) {
+      if (q.eaten) continue;
+      const d = Math.hypot(q.x - f.x, q.y - f.y);
+      if (d < preyD) { preyD = d; prey = q; }
+    }
+  }
   if (scared) f.a += Math.sin(Math.atan2(f.y - syp, f.x - sxp) - f.a) * 3.2 * dt;
-  const v = f.speed * (scared ? 2.4 : 1);
+  else if (prey) {
+    f.a += Math.sin(Math.atan2(prey.y - f.y, prey.x - f.x) - f.a) * 3.6 * dt;
+    if (preyD < 16) {
+      prey.eaten = true;
+      ripples.push({ x: prey.x, y: prey.y, t: now, r: 46, a: .34, dur: 950 });
+    }
+  }
+  const v = f.speed * (scared ? 2.4 : prey ? 1.65 : 1);
   f.x += Math.cos(f.a) * v * dt; f.y += Math.sin(f.a) * v * dt;
   f.wake -= dt * (scared ? 2.6 : 1);
   if (f.wake <= 0) {
@@ -523,8 +575,25 @@ function drawFish(f, t, dt, now) {
 const cur = $('#cur'), dot = $('#dot');
 const hover = matchMedia('(hover: hover) and (pointer: fine)').matches;
 const fine = hover && !still;
-let mx = -999, my = -999, tapX = -999, tapY = -999, tapUntil = 0, cx = 0, cy = 0, cw = 36, ch = 36, over = null, ripples = [];
+let mx = -999, my = -999, tapX = -999, tapY = -999, tapUntil = 0, cx = 0, cy = 0, cw = 36, ch = 36, over = null, ripples = [], food = [];
+function dropFood(x, y) {
+  const now = performance.now();
+  tapUntil = 0;
+  for (let i = 0; i < 6; i++) {
+    const a = i * 1.05 + Math.random() * .5, d = 6 + Math.random() * 26;
+    food.push({ x: x + Math.cos(a) * d, y: y + Math.sin(a) * d, vx: Math.cos(a) * 6, vy: Math.sin(a) * 6, r: 2.8 + (i % 2) * .7, born: now, eaten: false });
+  }
+  ripples.push({ x, y, t: now, r: 65, a: .36, dur: 950 });
+  first = true;
+}
+$('#feed').addEventListener('click', () => dropFood(W * (.32 + Math.random() * .36), H * (.32 + Math.random() * .36)));
+mainEl.addEventListener('dblclick', e => {
+  if (e.target.closest('a, button, summary, .card')) return;
+  getSelection?.()?.removeAllRanges?.();
+  dropFood(e.clientX, e.clientY);
+});
 addEventListener('pointerdown', e => {
+  if (e.target.closest('.hud, .menu, .scrub, dialog')) return;
   const now = performance.now();
   tapX = e.clientX; tapY = e.clientY; tapUntil = now + 950;
   ripples.push({ x: e.clientX, y: e.clientY, t: now, r: 95, a: .42, dur: 1100 });
@@ -619,6 +688,15 @@ function frame(now) {
   if (!still || first) {
     ctx.clearRect(0, 0, W, H);
     drawWater(now / 1000);
+    food = food.filter(q => !q.eaten && now - q.born < 18000);
+    food.forEach(q => {
+      q.x += q.vx * dt; q.y += q.vy * dt; q.vx *= .96; q.vy *= .96;
+      const fade = Math.min(1, (18000 - (now - q.born)) / 2000);
+      ctx.fillStyle = '#ffd166';
+      ctx.globalAlpha = .24 * fade; ctx.beginPath(); ctx.arc(q.x, q.y, q.r * 2.4, 0, 7); ctx.fill();
+      ctx.globalAlpha = .9 * fade; ctx.beginPath(); ctx.arc(q.x, q.y, q.r, 0, 7); ctx.fill();
+    });
+    ctx.globalAlpha = 1;
     fish.forEach(f => drawFish(f, now / 1000, dt, now));
     drawPads(now / 1000);
     ripples = ripples.filter(r => now - r.t < (r.dur || 900));
@@ -662,11 +740,75 @@ const fallback = [...row.querySelectorAll('.card')].slice(1);
 const journeys = [q('.journey'), q('#profile .box')];
 const starter = journeys.map(n => [...n.childNodes]);
 
+const studies = {
+  'synora ai': [
+    'Adaptive study planner that dynamically recalculates schedules around missed or delayed tasks',
+    'Built-in topic quizzes and energy-aware task workflows for student productivity',
+    'Responsive web interface with structured client/server data handling'
+  ],
+  'fruitninjaai': [
+    'Real-time hand-tracking slice gameplay built originally in Python using OpenCV and MediaPipe',
+    'Ported to the browser with HTML5 Canvas rendering for smooth 60fps slicing',
+    'Integrated Firebase Authentication, live score leaderboard, and an admin management dashboard'
+  ],
+  'dairy management': [
+    'Mobile app built with React Native and Expo for daily morning and evening collection logging',
+    'Structured record tracking replacing manual paper registers',
+    'Packaged and distributed directly as a standalone Android APK'
+  ],
+  '30 days of python': [
+    'Public daily GitHub coding challenge writing self-contained Python scripts from scratch',
+    'Consistent modern Python tooling workflow using uv and Ruff linting checks'
+  ],
+  'esp32 robotics': [
+    'Embedded C++ firmware running on an ESP32 microcontroller',
+    'Wireless Bluetooth directional control interface driving hardware motor channels'
+  ]
+};
+function openCase(card) {
+  const title = card.querySelector('h3')?.textContent || '';
+  const tag = card.querySelector('.tag')?.textContent || '';
+  const desc = card.querySelector('.meta + p')?.textContent || '';
+  $('#c-title').textContent = title;
+  $('#c-tag').textContent = tag;
+  $('#c-desc').textContent = desc;
+  const srcShot = card.querySelector('.shot'), dstShot = $('#c-shot');
+  dstShot.className = 'shot c-shot' + (srcShot?.classList.contains('light') ? ' light' : '');
+  dstShot.style.cssText = srcShot?.style.cssText || '';
+  dstShot.replaceChildren(...[...(srcShot?.children || [])].filter(n => !n.classList.contains('go')).map(n => n.cloneNode(true)));
+  const bullets = studies[title.toLowerCase()] || tag.split(/[·,]/).map(s => s.trim()).filter(Boolean).map(s => 'Built with ' + s);
+  $('#c-highlights').replaceChildren(...bullets.map(b => el('li', b)));
+  $('#c-highlights-wrap').hidden = !bullets.length;
+  const live = card.dataset.live || card.querySelector('a.go')?.href || '';
+  const gh = card.dataset.github || [...card.querySelectorAll('a')].find(a => /github/i.test(a.textContent))?.href || '';
+  const acts = $('#c-actions');
+  acts.replaceChildren();
+  if (safe(live) && safe(live) !== safe(gh)) acts.append(link(live, 'Live Demo ↗', 'pill'));
+  if (safe(gh)) acts.append(link(gh, 'GitHub ↗', 'pill'));
+  else if (safe(live)) acts.append(link(live, 'Open Project ↗', 'pill'));
+  modal.showModal();
+  modal.scrollTop = 0;
+}
+$('#c-close').onclick = () => modal.close();
+modal.addEventListener('click', e => { if (e.target === modal) modal.close(); });
+row.addEventListener('click', e => {
+  if (performance.now() - lastSwipe < 140 || e.target.closest('a')) return;
+  const card = e.target.closest('.card[tabindex]');
+  if (card) openCase(card);
+});
+row.addEventListener('keydown', e => {
+  if (e.key !== 'Enter') return;
+  const card = e.target.closest('.card[tabindex]');
+  if (card) { e.preventDefault(); openCase(card); }
+});
+
 function profileProjects() {
   q('#plist').replaceChildren(...[...row.querySelectorAll('.card:not([hidden])')].slice(1).map(c => {
     const t = el('article', '', 'box');
+    t.style.cursor = 'pointer';
     t.append(el('b', c.querySelector('h3').textContent), el('span', c.querySelector('.tag').textContent, 'mono'), el('p', c.querySelector('.meta + p').textContent));
     c.querySelectorAll('a').forEach(a => t.append(link(a.href, a.classList.contains('go') ? 'Open ↗' : a.textContent)));
+    t.addEventListener('click', e => { if (!e.target.closest('a')) openCase(c); });
     return t;
   }));
 }
@@ -675,6 +817,9 @@ function showProjects(list) {
   fallback.forEach(c => c.hidden = list.length > 0);
   list.forEach((p, i) => {
     const card = el('article', '', 'card live'), shot = el('div', '', 'shot'), meta = el('div', '', 'meta');
+    card.tabIndex = 0;
+    card.dataset.live = safe(p.liveUrl);
+    card.dataset.github = safe(p.githubUrl);
     if (!i) card.append(el('p', '~/live · featured builds', 'mono'));
     shot.append(el('i', p.title));
     if (safe(p.imageUrl) || /^data:image\/(webp|jpeg);base64,/.test(p.imageUrl || '')) {
@@ -683,8 +828,8 @@ function showProjects(list) {
     const url = safe(p.liveUrl) || safe(p.githubUrl);
     if (url) { const a = link(url, '', 'go'); a.setAttribute('aria-label', 'Open ' + p.title); a.append(el('span', 'Open ↗')); shot.append(a); }
     meta.append(el('h3', p.title), el('span', p.tag, 'tag'));
-    card.append(shot, meta, el('p', p.description));
-    if (safe(p.liveUrl) && safe(p.githubUrl)) card.append(link(p.githubUrl, 'GitHub ↗', 'mono'));
+    card.append(shot, meta, el('p', p.description), el('span', 'Case study →', 'hint'));
+    if (safe(p.liveUrl) && safe(p.githubUrl)) { card.append(' · ', link(p.githubUrl, 'GitHub ↗', 'mono')); }
     row.append(card);
   });
   profileProjects(); go(target);
